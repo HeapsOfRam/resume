@@ -1,233 +1,152 @@
-# Re-import dependencies after reset
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, ListFlowable
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+"""Generate resume with ReportLab.
+
+Usage: uv run python make_resume.py [output.pdf]
+Requires: pip install reportlab
+"""
+from io import BytesIO
+from pathlib import Path
+import argparse
+
+from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import LETTER
-from reportlab.lib.units import inch
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph
 
-import copy
 
-# Define styles
-styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name='Header', fontSize=16, leading=20, spaceAfter=10, alignment=1))
-styles.add(ParagraphStyle(name='SubHeader', fontSize=12, leading=14, spaceAfter=6, textColor="black", spaceBefore=6))
-styles.add(ParagraphStyle(name='Body', fontSize=10, leading=12))
-styles.add(ParagraphStyle(name='Summary', fontSize=10, leading=12, spaceAfter=6))
+STYLES = {
+    'name': ParagraphStyle('Name', fontName='Helvetica-Bold', fontSize=18,
+                           leading=21, alignment=TA_CENTER, spaceAfter=4),
+    'contact': ParagraphStyle('Contact', fontName='Helvetica', fontSize=10,
+                              leading=12, alignment=TA_CENTER, spaceAfter=5),
+    'section': ParagraphStyle('Section', fontName='Helvetica-Bold', fontSize=12,
+                              leading=14, spaceBefore=5, spaceAfter=3,
+                              keepWithNext=True),
+    'body': ParagraphStyle('Body', fontName='Helvetica', fontSize=10,
+                           leading=12, spaceAfter=1.5),
+    'role': ParagraphStyle('Role', fontName='Helvetica', fontSize=10,
+                           leading=12, spaceBefore=4, spaceAfter=3,
+                           keepWithNext=True),
+    'bullet': ParagraphStyle('Bullet', fontName='Helvetica', fontSize=10,
+                             leading=12, leftIndent=12, firstLineIndent=0,
+                             bulletIndent=0, bulletFontName='Helvetica',
+                             bulletFontSize=9, spaceAfter=1),
+}
 
-# File path
-resume_filename_updated = "../target/ryan_march_resume.pdf"
 
-# Create document
-doc = SimpleDocTemplate(
-    resume_filename_updated,
-    pagesize=LETTER,
-    rightMargin=40, leftMargin=40, topMargin=40, bottomMargin=40
-)
-
-content = []
-
-header_intro_style = copy.deepcopy(styles['Body'])
-header_intro_style.alignment = 1
-
-# Header
-content.append(Paragraph("<b>Ryan March</b>", styles['Header']))
-content.append(
-    Paragraph(
-        "Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 • <link href=https://www.linkedin.com/in/ryan-m-9b003254>LinkedIn</link>",
-        header_intro_style
+def build_resume(output: Path) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(
+        buffer, pagesize=LETTER,
+        rightMargin=36, leftMargin=36, topMargin=34, bottomMargin=34,
+        title='Ryan March - Resume', author='Ryan March',
     )
-)
-content.append(Spacer(1, 8))
+    content = []
 
-# Summary
-content.append(Paragraph("<b>Summary</b>", styles['SubHeader']))
-content.append(
-    Paragraph(
-        "Machine learning engineer with 10+ years building large-scale ML systems and applied AI products. Led design of enterprise LLM platforms (RAG, agent workflows, evaluation pipelines) used across Comcast. Skilled in bridging research and engineering — from model training and deployment to production-scale APIs supporting millions of users.",
-        styles['Summary']
+    def paragraph(text: str, style: str = 'body') -> None:
+        content.append(Paragraph(text, STYLES[style]))
+
+    def bullets(*items: str) -> None:
+        for item in items:
+            content.append(Paragraph(item, STYLES['bullet'], bulletText='•'))
+
+    def section(title: str) -> None:
+        paragraph(title, 'section')
+
+    def role(title: str, organization: str, dates: str) -> None:
+        paragraph(f'<b>{title}</b> | {organization} | {dates}', 'role')
+
+    paragraph('Ryan March', 'name')
+    paragraph(
+        'Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 • '
+        '<link href="https://www.linkedin.com/in/ryan-m-9b003254" color="#245580">LinkedIn</link>',
+        'contact',
     )
-)
 
-# Experience section
-content.append(Paragraph("<b>Experience</b>", styles['SubHeader']))
-
-bullet_style = ParagraphStyle(
-    name='BulletStyle',
-    parent=styles['Body'],
-    alignment=TA_LEFT,
-    bulletIndent=0 * inch,  # Controls bullet position within the left indent
-    bulletFontName='Symbol',
-    bulletFontSize=10,
-    bulletAnchor='start',
-)
-
-# AMA Team
-content.append(
-    Paragraph(
-        "<b>Lead Research Engineer — Ask-Me-Anything (AMA) Team</b> | Comcast — 2021–Present",
-        styles['Body']
+    section('Summary')
+    paragraph(
+        'Principal Engineer with 12+ years of experience in software engineering, distributed systems, and AI/ML infrastructure. '
+        'Lead enterprise LLM platforms spanning retrieval-augmented generation (RAG), agent orchestration, '
+        'evaluation, memory, and context management; experienced in developer-facing APIs and multi-tenant architecture.'
     )
-)
-content.append(Spacer(1, 6))
-content.append(
-    ListFlowable(
-        [
-            Paragraph(
-                "Developed AMA, an enterprise <b>LLM platform</b> (retrieval augmented generation, agent workflows, automated evaluation) enabling safe and auditable LLM adoption across Comcast.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Lead AMA team; <b>planned new features, provided technical guidance and oversight, and mentored</b> junior engineers.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Designed and built <b>end-to-end pipelines</b> (Databricks, Spark) for ingesting, chunking, and embedding documents for upload to a vector database powering semantic and keyword document searches.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Supported and implemented a variety of <b>client integrations</b> within AMA to improve both employee and customer experiences.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Extended <b>API functionality</b> enabling tool use, multi-agent orchestration, and automated evaluation using LLM-as-a-judge.",
-                bullet_style
-            ),
-            Paragraph(
-                "Oversaw and evaluated <b>LLM model upgrades</b> for the AMA platform (such as from GPT 3.5-turbo to GPT 4o-mini), improving cost/performance trade-offs while maintaining reliability and safety.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Delivered applied LLM agents including <i>Explain My Bill</i> which reduced call center handle time by 70 seconds per customer for billing-related calls.",
-                bullet_style
-            ),
-            Paragraph(
-                "Architected a <b>self-service onboarding framework</b> enabling dozens of internal teams to rapidly integrate data into AMA with minimal engineering support.",
-                bullet_style
-            ),
-            Paragraph(
-                "Ensured stability and security of the AMA platform by <b>leading rotational on-call support and promptly addressing security compliance issues.</b>"
-            )
-        ],
-        bulletType="bullet"
+
+    section('Experience')
+    role('Principal Engineer (E5) / Lead Research Engineer — AMA Team', 'Comcast', '2021–Present')
+    bullets(
+        'Built and lead <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise search and LLM platform '
+        'serving internal and external apps, including search and AI-generated answers on '
+        '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and '
+        '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">business.comcast.com</link>.',
+        'Co-lead development of a <b>multi-tenant agent memory platform</b> with provider-agnostic APIs backed by AWS '
+        'Bedrock AgentCore Memory; contribute to architectural design and hands-on implementation.',
+        'Architected and oversaw development of <b>automated LLM evaluation infrastructure</b> combining '
+        'LLM-as-a-judge and deterministic metrics; evaluated conventional and agentic RAG.',
+        'Lead development of <b>Knowledge Agent</b>, a Google ADK agentic RAG system; redesigned it for multi-tenancy '
+        'across customer care use cases and migrated from Vertex AI to Kubernetes.',
+        'Oversaw PostgreSQL-backed session persistence across deployments and logging for Knowledge Agent; added smoke tests and '
+        'helped develop per-PR agent evaluation suites in GitHub Actions using internal evaluation tooling.',
+        'Extended platform APIs for <b>tool use and multi-agent orchestration</b>; led technical planning, engineering '
+        'oversight, and mentorship.',
+        'Architected <b>self-service onboarding</b> for dozens of internal teams to integrate data with minimal support.',
+        'Designed and built Databricks/Spark ingestion, chunking, and embedding pipelines for <b>semantic and keyword retrieval</b> '
+        'via a vector database.',
+        'Delivered <i>Explain My Bill</i>, an LLM agent that <b>cut billing call handle time by 70 seconds</b>.',
+        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs for live voice agent interactions.',
+        'Oversaw model upgrades and evaluations to optimize inference cost and performance; led on-call and security compliance work.',
     )
-)
-content.append(Spacer(1, 6))
 
-# AMP Team
-content.append(
-    Paragraph("<b>Senior/Lead Research Engineer — Applied AI Machine Learning Platform (AMP)</b> | Comcast — 2019–2021",
-              styles['Body']))
-content.append(Spacer(1, 6))
-content.append(
-    ListFlowable(
-        [
-            Paragraph(
-                "Deployed <b>real-time ML inference services</b> on Kubernetes (bare metal + AWS).<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Designed and implemented <b>Redis-backed</b> online feature store to serve low-latency models.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Created <b>GPU-enabled Kubeflow cluster</b> to accelerate deep learning model training.<br/>",
-                bullet_style
-            )
-        ],
-        bulletType="bullet"
+    role('Senior/Lead Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
+    bullets(
+        'Deployed real-time ML inference on Kubernetes (bare metal and AWS); led on-call rotations.',
+        'Designed and built a <b>Redis-backed online feature store</b> for low-latency inference using telemetry and other data across <b>30 million Comcast customers</b>.',
+        'Created a GPU-enabled Kubeflow cluster to accelerate deep learning model training.',
     )
-)
-content.append(Spacer(1, 6))
 
-# Senior Software Engineer / Data Scientist
-content.append(Paragraph("<b>Senior Software Engineer / Data Scientist</b> | Comcast — 2015–2019", styles['Body']))
-content.append(Spacer(1, 6))
-content.append(
-    ListFlowable(
-        [
-            Paragraph(
-                "Built <b>Spark-based predictive pipelines</b> to detect service issues from large-scale log data.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Engineered structured features from <b>unstructured logs</b>, supporting both model development and production inference.<br/>",
-                bullet_style
-            )
-        ],
-        bulletType="bullet"
+    role('Senior Software Engineer / Data Scientist', 'Comcast', '2015–2019')
+    bullets(
+        'Built Spark pipelines for predictive service issue detection; '
+        'engineered features from unstructured logs for training and inference.',
     )
-)
-content.append(Spacer(1, 6))
 
-# CORE Program
-content.append(Paragraph("<b>CORE Technology Associate (Rotational Program)</b> | Comcast/NBCUniversal — 2013–2015",
-                         styles['Body']))
-content.append(Spacer(1, 6))
-content.append(
-    ListFlowable(
-        [
-            Paragraph(
-                "Researched and deployed <b>ML solutions</b> using Spark, H2O, and Hadoop on enterprise-scale datasets.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "Built <b>cybersecurity analytics</b> and WiFi monitoring tools to track high-risk activities and monitor system reliability.<br/>",
-                bullet_style
-            )
-        ],
-        bulletType="bullet"
+    role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2013–2015')
+    bullets(
+        'Researched and deployed ML solutions with Spark, H2O, and Hadoop; built cybersecurity analytics '
+        'and WiFi monitoring tools.',
     )
-)
-content.append(Spacer(1, 6))
 
-# Education
-content.append(Paragraph("<b>Education</b>", styles['SubHeader']))
-content.append(Spacer(1, 6))
+    section('Education')
+    paragraph('<b>M.S. Computer Science (Data Science)</b> — University of Illinois Urbana-Champaign, 2023')
+    paragraph('<b>B.S. Computer Science</b> — Villanova University, 2014')
 
-content.append(
-    ListFlowable(
-        [
-            Paragraph(
-                "M.S. Computer Science (Data Science) — University of Illinois Urbana-Champaign, 2023",
-                bullet_style
-            ),
-            Paragraph(
-                "B.S. Computer Science — Villanova University, 2014",
-                bullet_style
-            )
-        ],
-        bulletType='bullet'
+    section('Patents')
+    paragraph(
+        '<b>Co-inventor:</b> <i>Behavior Modeling Based on Content Genre</i> — '
+        'U.S. patents '
+        '<link href="https://patents.google.com/patent/US10536748B2/en" color="#245580">10,536,748</link>, '
+        '<link href="https://patents.justia.com/patent/11849180" color="#245580">11,849,180</link>, '
+        '<link href="https://patents.justia.com/patent/12301935" color="#245580">12,301,935</link>; '
+        'continuation pending.'
+
     )
-)
-content.append(Spacer(1, 6))
 
-# Skills
-content.append(Paragraph("<b>Skills</b>", styles['SubHeader']))
-content.append(
-    ListFlowable(
-        [
-            Paragraph(
-                "<b>ML/AI</b>: LLMs (RAG, evaluation, agent workflows), deep learning, predictive modeling, experiment design.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "<b>Systems</b>: Kubernetes (Flux, Gitops, Kustomize), Docker, Databricks, Redis.<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "<b>Programming/Workflow</b>: Python, CI/CD (GitHub Actions, Concourse).<br/>",
-                bullet_style
-            ),
-            Paragraph(
-                "<b>Other</b>: Leadership & mentorship.",
-                bullet_style
-            )
-        ],
-        bulletType="bullet"
-    )
-)
+    section('Skills')
+    paragraph('<b>AI/ML:</b> LLMs, RAG, agent orchestration, agent memory, LLM evaluation, deep learning, experiment design')
+    paragraph('<b>Platforms:</b> AWS Bedrock AgentCore, Azure Cognitive Services, Google Vertex AI, Google ADK')
+    paragraph('<b>Systems:</b> Python, Kubernetes, Docker, Databricks, Spark, Redis, PostgreSQL, Kubeflow')
+    paragraph('<b>Engineering:</b> Multi-tenant platforms, API design, CI/CD, GitOps, AI-assisted development (OpenCode, Codex)')
 
-# Build PDF
-doc.build(content)
+    def reject_overflow(canvas, doc):
+        raise RuntimeError("Resume exceeds one page; PDF not updated.")
 
-resume_filename_updated
+    doc.build(content, onLaterPages=reject_overflow)
+    output.write_bytes(buffer.getvalue())
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', nargs='?', type=Path,
+                        default=Path(__file__).with_name('ryan_march_resume.pdf'))
+    args = parser.parse_args()
+    build_resume(args.output)
+    print(f'Generated {args.output}')
+
