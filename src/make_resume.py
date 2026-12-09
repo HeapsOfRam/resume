@@ -1,8 +1,9 @@
-"""Generate résumé with ReportLab.
+"""Generate resume with ReportLab.
 
-Usage: uv run python make_resume_patent.py [output.pdf]
+Usage: uv run python make_resume.py [output.pdf]
 Requires: pip install reportlab
 """
+from io import BytesIO
 from pathlib import Path
 import argparse
 
@@ -21,21 +22,22 @@ STYLES = {
                               leading=14, spaceBefore=5, spaceAfter=3,
                               keepWithNext=True),
     'body': ParagraphStyle('Body', fontName='Helvetica', fontSize=10,
-                           leading=12, spaceAfter=2),
+                           leading=12, spaceAfter=1.5),
     'role': ParagraphStyle('Role', fontName='Helvetica', fontSize=10,
                            leading=12, spaceBefore=4, spaceAfter=3,
                            keepWithNext=True),
     'bullet': ParagraphStyle('Bullet', fontName='Helvetica', fontSize=10,
                              leading=12, leftIndent=12, firstLineIndent=0,
                              bulletIndent=0, bulletFontName='Helvetica',
-                             bulletFontSize=9, spaceAfter=1.5),
+                             bulletFontSize=9, spaceAfter=1),
 }
 
 
 def build_resume(output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
+    buffer = BytesIO()
     doc = SimpleDocTemplate(
-        str(output), pagesize=LETTER,
+        buffer, pagesize=LETTER,
         rightMargin=36, leftMargin=36, topMargin=34, bottomMargin=34,
         title='Ryan March - Resume', author='Ryan March',
     )
@@ -88,9 +90,9 @@ def build_resume(output: Path) -> None:
         'Architected <b>self-service onboarding</b> for dozens of internal teams to integrate data with minimal support.',
         'Designed and built Databricks/Spark ingestion, chunking, and embedding pipelines for <b>semantic and keyword retrieval</b> '
         'via a vector database.',
-        'Delivered <i>Explain My Bill</i>, an LLM agent that <b>reduced call center handle time by 70 seconds</b> per billing-related call.',
-        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs for live voice support.',
-        'Oversaw model upgrades and evaluations to optimize inference cost and performance; led on-call support and addressed security compliance issues.',
+        'Delivered <i>Explain My Bill</i>, an LLM agent that <b>cut billing call handle time by 70 seconds</b>.',
+        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs for live voice agent interactions.',
+        'Oversaw model upgrades and evaluations to optimize inference cost and performance; led on-call and security compliance work.',
     )
 
     role('Senior/Lead Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
@@ -102,7 +104,7 @@ def build_resume(output: Path) -> None:
 
     role('Senior Software Engineer / Data Scientist', 'Comcast', '2015–2019')
     bullets(
-        'Built Spark predictive pipelines for service issue detection; '
+        'Built Spark pipelines for predictive service issue detection; '
         'engineered features from unstructured logs for training and inference.',
     )
 
@@ -118,15 +120,14 @@ def build_resume(output: Path) -> None:
 
     section('Patents')
     paragraph(
-        '<b>Co-inventor:</b> Behavior Modeling Based on Content Genre — '
-        'three granted U.S. patents '
-        '(<link href="https://patents.google.com/patent/US10536748B2/en" color="#245580">10,536,748</link>, '
+        '<b>Co-inventor:</b> <i>Behavior Modeling Based on Content Genre</i> — '
+        'U.S. patents '
+        '<link href="https://patents.google.com/patent/US10536748B2/en" color="#245580">10,536,748</link>, '
         '<link href="https://patents.justia.com/patent/11849180" color="#245580">11,849,180</link>, '
-        '<link href="https://patents.justia.com/patent/12301935" color="#245580">12,301,935</link>); '
-        'one continuation application pending.'
+        '<link href="https://patents.justia.com/patent/12301935" color="#245580">12,301,935</link>; '
+        'continuation pending.'
 
     )
-
 
     section('Skills')
     paragraph('<b>AI/ML:</b> LLMs, RAG, agent orchestration, agent memory, LLM evaluation, deep learning, experiment design')
@@ -134,7 +135,11 @@ def build_resume(output: Path) -> None:
     paragraph('<b>Systems:</b> Python, Kubernetes, Docker, Databricks, Spark, Redis, PostgreSQL, Kubeflow')
     paragraph('<b>Engineering:</b> Multi-tenant platforms, API design, CI/CD, GitOps, AI-assisted development (OpenCode, Codex)')
 
-    doc.build(content)
+    def reject_overflow(canvas, doc):
+        raise RuntimeError("Resume exceeds one page; PDF not updated.")
+
+    doc.build(content, onLaterPages=reject_overflow)
+    output.write_bytes(buffer.getvalue())
 
 
 if __name__ == '__main__':
