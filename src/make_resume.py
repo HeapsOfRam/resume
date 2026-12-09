@@ -1,6 +1,6 @@
 """Generate résumé with ReportLab.
 
-Usage: uv run python make_resume_updated.py [output.pdf]
+Usage: uv run python make_resume_onepage.py [output.pdf]
 Requires: pip install reportlab
 """
 from pathlib import Path
@@ -16,19 +16,19 @@ STYLES = {
     'name': ParagraphStyle('Name', fontName='Helvetica-Bold', fontSize=18,
                            leading=21, alignment=TA_CENTER, spaceAfter=4),
     'contact': ParagraphStyle('Contact', fontName='Helvetica', fontSize=10,
-                              leading=12, alignment=TA_CENTER, spaceAfter=7),
+                              leading=12, alignment=TA_CENTER, spaceAfter=5),
     'section': ParagraphStyle('Section', fontName='Helvetica-Bold', fontSize=12,
-                              leading=14, spaceBefore=7, spaceAfter=4,
+                              leading=14, spaceBefore=5, spaceAfter=3,
                               keepWithNext=True),
     'body': ParagraphStyle('Body', fontName='Helvetica', fontSize=10,
                            leading=12, spaceAfter=2),
     'role': ParagraphStyle('Role', fontName='Helvetica', fontSize=10,
-                           leading=12, spaceBefore=5, spaceAfter=4,
+                           leading=12, spaceBefore=4, spaceAfter=3,
                            keepWithNext=True),
     'bullet': ParagraphStyle('Bullet', fontName='Helvetica', fontSize=10,
                              leading=12, leftIndent=12, firstLineIndent=0,
                              bulletIndent=0, bulletFontName='Helvetica',
-                             bulletFontSize=9, spaceAfter=2),
+                             bulletFontSize=9, spaceAfter=1.5),
 }
 
 
@@ -36,7 +36,7 @@ def build_resume(output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(
         str(output), pagesize=LETTER,
-        rightMargin=40, leftMargin=40, topMargin=36, bottomMargin=36,
+        rightMargin=36, leftMargin=36, topMargin=34, bottomMargin=34,
         title='Ryan March - Resume', author='Ryan March',
     )
     content = []
@@ -57,60 +57,56 @@ def build_resume(output: Path) -> None:
     paragraph('Ryan March', 'name')
     paragraph(
         'Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 • '
-        '<link href="https://www.linkedin.com/in/ryan-m-9b003254">LinkedIn</link>',
+        '<link href="https://www.linkedin.com/in/ryan-m-9b003254"color="#245580">LinkedIn</link>',
         'contact',
     )
 
     section('Summary')
     paragraph(
-        'Principal Engineer with 12+ years of software engineering experience specializing in distributed systems, '
-        'production AI infrastructure, and ML platforms. Technical lead for enterprise-scale LLM '
-        'infrastructure, including retrieval-augmented generation (RAG), agent orchestration, '
-        'evaluation, memory, and context management. Experienced in developer-facing API design, multi-tenant'
-        'platform architecture, cross-team delivery and production ML infrastructure.'
+        'Principal Engineer with 12+ years of experience in software engineering, distributed systems, and AI/ML infrastructure. '
+        'Technical lead for enterprise LLM platforms spanning retrieval-augmented generation (RAG), agent orchestration, '
+        'evaluation, memory, and context management. Experienced in developer-facing APIs, multi-tenant architecture, and cross-team leadership.'
     )
 
     section('Experience')
     role('Principal Engineer (E5) / Lead Research Engineer — AMA Team', 'Comcast', '2021–Present')
     bullets(
-        'Built and led technical direction for <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise RAG, search, and LLM API/platform '
-        'supporting employee and customer applications, including xfinity.com search traffic and its AI-generated search answers. ',
-        'Co-lead development of a <b>multi-tenant agent memory platform</b> exposing provider-agnostic APIs backed by '
-        'AWS Bedrock AgentCore Memory; contribute to architectural planning and hands-on implementation.',
+        'Built and led technical direction for <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise search and LLM platform '
+        'powering internal and external applications, including search and AI-generated answers on '
+        '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F"color="#245580">xfinity.com</link> and '
+        '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">business.comcast.com</link>',
+        'Co-lead development of a <b>multi-tenant agent memory platform</b> with provider-agnostic APIs backed by AWS '
+        'Bedrock AgentCore Memory; contribute to architectural planning and hands-on implementation.',
         'Architected and oversaw development of <b>automated LLM evaluation infrastructure</b> combining '
-        'LLM-as-a-judge and deterministic metrics; evaluated conventional and agentic RAG architectures.',
-        'Extended platform APIs to support <b>tool use and multi-agent orchestration</b>; led technical planning, '
-        'provided engineering oversight and mentored engineers.',
-        'Architected a <b>self-service onboarding framework</b> enabling dozens of internal teams to integrate '
-        'data into AMA with minimal engineering support.',
-        'Overhauled and led "Knowledge Agent", an agentic RAG experience in Google ADK that relies on AMA APIs to '
-        'provide stateful, conversational experiences to customer care agents',
-        'Designed and built Databricks/Spark pipelines for document ingestion, chunking and embedding, '
-        'powering <b>semantic and keyword retrieval</b> through a vector database.',
-        'Delivered <i>Explain My Bill</i>, an applied LLM agent that <b>reduced call center handle time by 70 seconds</b> '
-        'per billing-related customer call.',
-        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external technology partner to consume '
-        'AMA APIs to assist customer service agents during live voice interactions.',
-        'Oversaw LLM model upgrades and evaluations to improve cost/performance trade-offs while maintaining '
-        'reliability and safety; led on-call support and addressed security compliance issues.',
+        'LLM-as-a-judge and deterministic metrics; evaluated conventional and agentic RAG.',
+        'Overhauled and led <b>Knowledge Agent</b>, a stateful, conversational agentic RAG system built with Google ADK and AMA APIs '
+        'for customer care agents.',
+        'Extended platform APIs for <b>tool use and multi-agent orchestration</b>; led technical planning, engineering '
+        'oversight, and mentorship.',
+        'Architected <b>self-service onboarding</b> enabling dozens of internal teams to integrate data into AMA with minimal support.',
+        'Designed and built Databricks/Spark ingestion, chunking, and embedding pipelines for <b>semantic and keyword retrieval</b> '
+        'via a vector database.',
+        'Delivered <i>Explain My Bill</i>, an LLM agent that <b>reduced call center handle time by 70 seconds</b> per billing-related call.',
+        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs to assist customer service agents during live voice interactions.',
+        'Oversaw model upgrades and evaluations to improve cost/performance; led on-call support and addressed security compliance issues.',
     )
 
     role('Senior/Lead Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
     bullets(
-        'Deployed real-time ML inference services on Kubernetes (bare metal and AWS); led on-call rotations supporting them.',
-        'Designed and implemented a Redis-backed online feature store for low-latency model inference using periodic telemetry and other data across 30 million Comcast customers.',
+        'Deployed real-time ML inference on Kubernetes (bare metal and AWS); led on-call rotations.',
+        'Designed and implemented a <b>Redis-backed online feature store</b> for low-latency inference using periodic telemetry and other data across <b>30 million Comcast customers</b>.',
         'Created a GPU-enabled Kubeflow cluster to accelerate deep learning model training.',
     )
 
     role('Senior Software Engineer / Data Scientist', 'Comcast', '2015–2019')
     bullets(
-        'Built Spark-based predictive pipelines to detect service issues from large-scale log data; '
-        'engineered structured features from unstructured logs for training and production inference.',
+        'Built Spark predictive pipelines for service issue detection; '
+        'engineered features from unstructured logs for training and inference.',
     )
 
     role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2013–2015')
     bullets(
-        'Researched and deployed ML solutions with Spark, H2O and Hadoop; built cybersecurity analytics '
+        'Researched and deployed ML solutions with Spark, H2O, and Hadoop; built cybersecurity analytics '
         'and WiFi monitoring tools.',
     )
 
@@ -134,4 +130,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     build_resume(args.output)
     print(f'Generated {args.output}')
+
 
