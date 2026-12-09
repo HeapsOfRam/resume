@@ -1,6 +1,6 @@
 """Generate résumé with ReportLab.
 
-Usage: uv run python make_resume_onepage.py [output.pdf]
+Usage: uv run python make_resume_patent.py [output.pdf]
 Requires: pip install reportlab
 """
 from pathlib import Path
@@ -57,44 +57,46 @@ def build_resume(output: Path) -> None:
     paragraph('Ryan March', 'name')
     paragraph(
         'Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 • '
-        '<link href="https://www.linkedin.com/in/ryan-m-9b003254"color="#245580">LinkedIn</link>',
+        '<link href="https://www.linkedin.com/in/ryan-m-9b003254" color="#245580">LinkedIn</link>',
         'contact',
     )
 
     section('Summary')
     paragraph(
         'Principal Engineer with 12+ years of experience in software engineering, distributed systems, and AI/ML infrastructure. '
-        'Technical lead for enterprise LLM platforms spanning retrieval-augmented generation (RAG), agent orchestration, '
-        'evaluation, memory, and context management. Experienced in developer-facing APIs, multi-tenant architecture, and cross-team leadership.'
+        'Lead enterprise LLM platforms spanning retrieval-augmented generation (RAG), agent orchestration, '
+        'evaluation, memory, and context management; experienced in developer-facing APIs and multi-tenant architecture.'
     )
 
     section('Experience')
     role('Principal Engineer (E5) / Lead Research Engineer — AMA Team', 'Comcast', '2021–Present')
     bullets(
-        'Built and lead technical direction for <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise search and LLM platform '
-        'powering internal and external applications, including search and AI-generated answers on '
-        '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F"color="#245580">xfinity.com</link> and '
+        'Built and lead <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise search and LLM platform '
+        'serving internal and external apps, including search and AI-generated answers on '
+        '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and '
         '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">business.comcast.com</link>.',
         'Co-lead development of a <b>multi-tenant agent memory platform</b> with provider-agnostic APIs backed by AWS '
         'Bedrock AgentCore Memory; contribute to architectural design and hands-on implementation.',
         'Architected and oversaw development of <b>automated LLM evaluation infrastructure</b> combining '
         'LLM-as-a-judge and deterministic metrics; evaluated conventional and agentic RAG.',
-        'Led the technical overhaulk of <b>Knowledge Agent</b>, a stateful, conversational agentic RAG system built with Google ADK and AMA APIs '
-        'for customer care agents.',
+        'Lead development of <b>Knowledge Agent</b>, a Google ADK agentic RAG system; redesigned it for multi-tenancy '
+        'across customer care use cases and migrated from Vertex AI to Kubernetes.',
+        'Oversaw PostgreSQL-backed session persistence across deployments and logging for Knowledge Agent; added smoke tests and '
+        'helped develop per-PR agent evaluation suites in GitHub Actions using internal evaluation tooling.',
         'Extended platform APIs for <b>tool use and multi-agent orchestration</b>; led technical planning, engineering '
         'oversight, and mentorship.',
-        'Architected a <b>self-service onboarding</b> enabling dozens of internal teams to integrate data into AMA with minimal support.',
+        'Architected <b>self-service onboarding</b> for dozens of internal teams to integrate data with minimal support.',
         'Designed and built Databricks/Spark ingestion, chunking, and embedding pipelines for <b>semantic and keyword retrieval</b> '
         'via a vector database.',
         'Delivered <i>Explain My Bill</i>, an LLM agent that <b>reduced call center handle time by 70 seconds</b> per billing-related call.',
-        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs to assist customer service agents during live voice interactions.',
+        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs for live voice support.',
         'Oversaw model upgrades and evaluations to optimize inference cost and performance; led on-call support and addressed security compliance issues.',
     )
 
     role('Senior/Lead Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
     bullets(
         'Deployed real-time ML inference on Kubernetes (bare metal and AWS); led on-call rotations.',
-        'Designed and implemented a <b>Redis-backed online feature store</b> for low-latency inference using periodic telemetry and other data across <b>30 million Comcast customers</b>.',
+        'Designed and built a <b>Redis-backed online feature store</b> for low-latency inference using telemetry and other data across <b>30 million Comcast customers</b>.',
         'Created a GPU-enabled Kubeflow cluster to accelerate deep learning model training.',
     )
 
@@ -114,11 +116,23 @@ def build_resume(output: Path) -> None:
     paragraph('<b>M.S. Computer Science (Data Science)</b> — University of Illinois Urbana-Champaign, 2023')
     paragraph('<b>B.S. Computer Science</b> — Villanova University, 2014')
 
+    section('Patents')
+    paragraph(
+        '<b>Co-inventor:</b> Behavior Modeling Based on Content Genre — '
+        'three granted U.S. patents '
+        '(<link href="https://patents.google.com/patent/US10536748B2/en" color="#245580">10,536,748</link>, '
+        '<link href="https://patents.justia.com/patent/11849180" color="#245580">11,849,180</link>, '
+        '<link href="https://patents.justia.com/patent/12301935" color="#245580">12,301,935</link>); '
+        'one continuation application pending.'
+
+    )
+
+
     section('Skills')
     paragraph('<b>AI/ML:</b> LLMs, RAG, agent orchestration, agent memory, LLM evaluation, deep learning, experiment design')
     paragraph('<b>Platforms:</b> AWS Bedrock AgentCore, Azure Cognitive Services, Google Vertex AI, Google ADK')
-    paragraph('<b>Systems:</b> Python, Kubernetes, Docker, Databricks, Spark, Redis, Kubeflow')
-    paragraph('<b>Engineering:</b> Multi-tenant platforms, API design, CI/CD (GitHub Actions, Concourse), GitOps (Flux, Kustomize), AI-assisted development (OpenCode, Codex)')
+    paragraph('<b>Systems:</b> Python, Kubernetes, Docker, Databricks, Spark, Redis, PostgreSQL, Kubeflow')
+    paragraph('<b>Engineering:</b> Multi-tenant platforms, API design, CI/CD, GitOps, AI-assisted development (OpenCode, Codex)')
 
     doc.build(content)
 
@@ -130,5 +144,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
     build_resume(args.output)
     print(f'Generated {args.output}')
-
 
