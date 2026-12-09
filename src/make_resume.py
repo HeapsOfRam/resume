@@ -71,24 +71,24 @@ def build_resume(output: Path) -> None:
     section('Experience')
     role('Principal Engineer (E5) / Lead Research Engineer — AMA Team', 'Comcast', '2021–Present')
     bullets(
-        'Built and led technical direction for <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise search and LLM platform '
+        'Built and lead technical direction for <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise search and LLM platform '
         'powering internal and external applications, including search and AI-generated answers on '
         '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F"color="#245580">xfinity.com</link> and '
-        '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">business.comcast.com</link>',
+        '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">business.comcast.com</link>.',
         'Co-lead development of a <b>multi-tenant agent memory platform</b> with provider-agnostic APIs backed by AWS '
-        'Bedrock AgentCore Memory; contribute to architectural planning and hands-on implementation.',
+        'Bedrock AgentCore Memory; contribute to architectural design and hands-on implementation.',
         'Architected and oversaw development of <b>automated LLM evaluation infrastructure</b> combining '
         'LLM-as-a-judge and deterministic metrics; evaluated conventional and agentic RAG.',
-        'Overhauled and led <b>Knowledge Agent</b>, a stateful, conversational agentic RAG system built with Google ADK and AMA APIs '
+        'Led the technical overhaulk of <b>Knowledge Agent</b>, a stateful, conversational agentic RAG system built with Google ADK and AMA APIs '
         'for customer care agents.',
         'Extended platform APIs for <b>tool use and multi-agent orchestration</b>; led technical planning, engineering '
         'oversight, and mentorship.',
-        'Architected <b>self-service onboarding</b> enabling dozens of internal teams to integrate data into AMA with minimal support.',
+        'Architected a <b>self-service onboarding</b> enabling dozens of internal teams to integrate data into AMA with minimal support.',
         'Designed and built Databricks/Spark ingestion, chunking, and embedding pipelines for <b>semantic and keyword retrieval</b> '
         'via a vector database.',
         'Delivered <i>Explain My Bill</i>, an LLM agent that <b>reduced call center handle time by 70 seconds</b> per billing-related call.',
         'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs to assist customer service agents during live voice interactions.',
-        'Oversaw model upgrades and evaluations to improve cost/performance; led on-call support and addressed security compliance issues.',
+        'Oversaw model upgrades and evaluations to optimize inference cost and performance; led on-call support and addressed security compliance issues.',
     )
 
     role('Senior/Lead Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
