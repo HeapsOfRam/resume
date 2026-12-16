@@ -1,6 +1,6 @@
 """Generate resume with ReportLab.
 
-Usage: uv run python make_resume_onepage_v10.py [output.pdf]
+Usage: uv run python make_resume.py [output.pdf]
 Requires: pip install reportlab
 """
 from io import BytesIO
@@ -72,17 +72,18 @@ def build_resume(output: Path) -> None:
     )
 
     section('Experience')
-    role('Principal Engineer (E5) / Lead Research Engineer', 'Comcast | DNA AI Platforms Engineering', '2021–Present')
+    paragraph('<b>Principal Engineer (E5)</b> | Comcast | DNA AI Platforms Engineering | 2026–Present<br/>'
+              '<b>Lead Research Engineer (E4)</b> | 2021–2025', 'role')
     paragraph('Ask-Me-Anything (AMA) | Enterprise search, agentic RAG and tool-enabled LLM workflows', 'project')
     bullets(
-        'Built AMA, supporting 10+ major clients and additional self-service integrations across internal and external apps. '
+        'Built AMA, serving 10+ major clients plus self-service integrations across internal/external apps. '
         'Examples include search and AI answers on '
         '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and '
         '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">Comcast Business</link>, '
-        'plus Xfinity Assistant and customer care workflows.',
+        'plus Xfinity Assistant and customer care.',
         'Lead technical planning, engineering delivery and mentorship.',
         'Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure tool-enabled workflows. '
-        'Team-managed core and self-service instances use separate EKS/OpenSearch and, where needed, LLM deployments.',
+        'Team-managed core and self-service run on separate EKS/OpenSearch and, where needed, LLM deployments.',
         'Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval.',
         'Delivered <i>Explain My Bill</i> in AMA’s config-driven agent framework using API tool calls, Jinja-based context assembly and targeted LLM summaries. '
         '<b>Reduced billing call handle time by 70 seconds</b>.',
@@ -100,21 +101,22 @@ def build_resume(output: Path) -> None:
         'Migrated it from Vertex AI to Kubernetes and oversaw PostgreSQL session persistence across deployments and logging.',
     )
 
-    role('Senior/Lead Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
+    role('Senior Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
     bullets(
-        'Packaged and operated <b>high-throughput ML inference services</b> using Seldon on AWS EKS for intent classification, '
-        'predictive troubleshooting, and customer routing; supported production on-call.',
-        'Contributed to pipelines feeding a Redis-backed online feature store on AWS ECS, supporting <b>15-minute telemetry updates '
-        'across 30 million Comcast customers</b>.',
+        'Built and operated <b>high-throughput ML inference services</b> using Seldon on AWS EKS for intent classification, '
+        'predictive troubleshooting and customer routing; supported on-call.',
+        'Contributed to pipelines feeding a Redis-backed online feature store on AWS ECS, supporting <b>15-minute device telemetry '
+        'updates across 30 million Comcast customers.</b>',
         'Built on-premises GPU training infrastructure with Lambda servers and Kubeflow to reduce reliance on cloud training.',
+        'Developed a <b>self-service model deployment portal</b> for researchers to manage ML models and inference APIs.',
     )
 
-    role('Senior Software Engineer / Data Scientist', 'Comcast', '2015–2019')
+    role('Senior Software Engineer / Data Scientist', 'Comcast', '2016–2019')
     bullets(
-        'Built Spark pipelines for service issue prediction; engineered log features for training and inference.',
+        'Analyzed RDK device telemetry and built Spark pipelines and ML models to predict service issues.',
     )
 
-    role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2013–2015')
+    role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2014–2016')
     bullets(
         'Researched and deployed ML with Spark, H2O, and Hadoop; built cybersecurity and WiFi monitoring tools.',
     )
@@ -150,10 +152,11 @@ def build_resume(output: Path) -> None:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', nargs='?', type=Path,
-                        default=Path(__file__).with_name('ryan_march_resume_onepage_v10.pdf'))
+                        default=Path(__file__).with_name('ryan_march_resume_onepage_v12.pdf'))
     args = parser.parse_args()
     build_resume(args.output)
     print(f'Generated {args.output}')
+
 
 
 
