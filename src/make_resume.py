@@ -1,6 +1,6 @@
 """Generate resume with ReportLab.
 
-Usage: uv run python make_resume.py [output.pdf]
+Usage: uv run python make_resume_onepage_v10.py [output.pdf]
 Requires: pip install reportlab
 """
 from io import BytesIO
@@ -73,18 +73,18 @@ def build_resume(output: Path) -> None:
 
     section('Experience')
     role('Principal Engineer (E5) / Lead Research Engineer', 'Comcast | DNA AI Platforms Engineering', '2021–Present')
-    paragraph('Ask-Me-Anything (AMA) | Enterprise search, RAG and tool-enabled LLM workflows', 'project')
+    paragraph('Ask-Me-Anything (AMA) | Enterprise search, agentic RAG and tool-enabled LLM workflows', 'project')
     bullets(
-        'Built and lead AMA, an enterprise search, RAG and tool-enabled LLM workflow platform supporting 10+ major clients and additional self-service integrations.',
-        'Oversee technical planning, engineering delivery and mentorship for an Agentic RAG & LLM platform serving internal and external applications,'
-        'including search and AI answers on '
+        'Built AMA, supporting 10+ major clients and additional self-service integrations across internal and external apps. '
+        'Examples include search and AI answers on '
         '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and '
         '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">Comcast Business</link>, '
-        'as well as Xfinity Assistant and customer care workflows.',
-        'Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure workflows. '
-        'Team-managed core and self-service workloads run on separate EKS/OpenSearch deployments, with separate Azure LLM deployments where needed.',
+        'plus Xfinity Assistant and customer care workflows.',
+        'Lead technical planning, engineering delivery and mentorship.',
+        'Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure tool-enabled workflows. '
+        'Team-managed core and self-service instances use separate EKS/OpenSearch and, where needed, LLM deployments.',
         'Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval.',
-        'Delivered <i>Explain My Bill</i> using API tool calls, Jinja-based context assembly and targeted LLM summaries in AMA. '
+        'Delivered <i>Explain My Bill</i> in AMA’s config-driven agent framework using API tool calls, Jinja-based context assembly and targeted LLM summaries. '
         '<b>Reduced billing call handle time by 70 seconds</b>.',
         'Integrated <i>Cresta HeroAssist</i> for live voice support through AMA APIs.',
         'Oversaw model upgrades and cost/performance evaluations. Led on-call and security compliance.',
@@ -150,9 +150,10 @@ def build_resume(output: Path) -> None:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', nargs='?', type=Path,
-                        default=Path(__file__).with_name('ryan_march_resume_platforms_clear.pdf'))
+                        default=Path(__file__).with_name('ryan_march_resume_onepage_v10.pdf'))
     args = parser.parse_args()
     build_resume(args.output)
     print(f'Generated {args.output}')
+
 
 
