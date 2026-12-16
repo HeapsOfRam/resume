@@ -81,7 +81,7 @@ def build_resume(output: Path) -> None:
         '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and '
         '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">Comcast Business</link>, '
         'plus Xfinity Assistant and customer care.',
-        'Lead technical planning, engineering delivery and mentorship.',
+        'Set technical direction, drive architectural decisions, oversee engineering delivery, and mentor engineers.',
         'Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure tool-enabled workflows. '
         'Team-managed core and self-service run on separate EKS/OpenSearch and, where needed, LLM deployments.',
         'Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval.',
