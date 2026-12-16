@@ -105,8 +105,9 @@ def build_resume(output: Path) -> None:
     bullets(
         'Built and operated <b>high-throughput ML inference services</b> using Seldon on AWS EKS for intent classification, '
         'predictive troubleshooting and customer routing; supported on-call.',
-        'Contributed to pipelines feeding a Redis-backed online feature store on AWS ECS, supporting <b>15-minute device telemetry '
-        'updates across 30 million Comcast customers.</b>',
+        'Contributed to <b>long-running streaming pipelines</b> integrating 15-minute device telemetry, '
+        'error streams and device-account mappings into a Redis-backed online feature store on AWS ECS, '
+        'supporting <b>30 million customers.</b>',
         'Built on-premises GPU training infrastructure with Lambda servers and Kubeflow to reduce reliance on cloud training.',
         'Developed a <b>self-service model deployment portal</b> for researchers to manage ML models and inference APIs.',
     )
