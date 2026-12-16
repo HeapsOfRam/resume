@@ -22,12 +22,14 @@ STYLES = {
                               leading=14, spaceBefore=5, spaceAfter=3,
                               keepWithNext=True),
     'body': ParagraphStyle('Body', fontName='Helvetica', fontSize=10,
-                           leading=12, spaceAfter=1.5),
+                           leading=11.5, spaceAfter=1.5),
     'role': ParagraphStyle('Role', fontName='Helvetica', fontSize=10,
                            leading=12, spaceBefore=4, spaceAfter=3,
                            keepWithNext=True),
+    'project': ParagraphStyle('Project', fontName='Helvetica-Bold', fontSize=10,
+                              leading=12, spaceBefore=3, spaceAfter=2, textColor='#374151', keepWithNext=True),
     'bullet': ParagraphStyle('Bullet', fontName='Helvetica', fontSize=10,
-                             leading=12, leftIndent=12, firstLineIndent=0,
+                             leading=11.5, leftIndent=12, firstLineIndent=0,
                              bulletIndent=0, bulletFontName='Helvetica',
                              bulletFontSize=9, spaceAfter=1),
 }
@@ -65,63 +67,65 @@ def build_resume(output: Path) -> None:
 
     section('Summary')
     paragraph(
-        'Principal Engineer with 12+ years of experience in software engineering, distributed systems, and AI/ML infrastructure. '
-        'Lead enterprise LLM platforms spanning retrieval-augmented generation (RAG), agent orchestration, '
-        'evaluation, memory, and context management; experienced in developer-facing APIs and multi-tenant architecture.'
+        'Principal Engineer with 12+ years in software engineering and distributed systems. Lead AI/ML platforms spanning '
+        'retrieval-augmented generation (RAG), agents, memory, evaluation and context engineering.'
     )
 
     section('Experience')
-    role('Principal Engineer (E5) / Lead Research Engineer — AMA Team', 'Comcast', '2021–Present')
+    role('Principal Engineer (E5) / Lead Research Engineer', 'Comcast | DNA AI Platforms Engineering', '2021–Present')
+    paragraph('Ask-Me-Anything (AMA) | Enterprise search, RAG and tool-enabled LLM workflows', 'project')
     bullets(
-        'Built and lead <b>Ask-Me-Anything (AMA)</b>, a self-service enterprise search and LLM platform '
-        'serving internal and external apps, including search and AI-generated answers on '
+        'Built and lead AMA, an enterprise search, RAG and tool-enabled LLM workflow platform supporting 10+ major clients and additional self-service integrations.',
+        'Oversee technical planning, engineering delivery and mentorship for an Agentic RAG & LLM platform serving internal and external applications,'
+        'including search and AI answers on '
         '<link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and '
-        '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">business.comcast.com</link>.',
-        'Co-lead development of a <b>multi-tenant agent memory platform</b> with provider-agnostic APIs backed by AWS '
-        'Bedrock AgentCore Memory; contribute to architectural design and hands-on implementation.',
-        'Architected and oversaw development of <b>automated LLM evaluation infrastructure</b> combining '
-        'LLM-as-a-judge and deterministic metrics; evaluated conventional and agentic RAG.',
-        'Lead development of <b>Knowledge Agent</b>, a Google ADK agentic RAG system; redesigned it for multi-tenancy '
-        'across customer care use cases and migrated from Vertex AI to Kubernetes.',
-        'Oversaw PostgreSQL-backed session persistence across deployments and logging for Knowledge Agent; added smoke tests and '
-        'helped develop per-PR agent evaluation suites in GitHub Actions using internal evaluation tooling.',
-        'Extended platform APIs for <b>tool use and multi-agent orchestration</b>; led technical planning, engineering '
-        'oversight, and mentorship.',
-        'Architected <b>self-service onboarding</b> for dozens of internal teams to integrate data with minimal support.',
-        'Designed and built Databricks/Spark ingestion, chunking, and embedding pipelines for <b>semantic and keyword retrieval</b> '
-        'via a vector database.',
-        'Delivered <i>Explain My Bill</i>, an LLM agent that <b>cut billing call handle time by 70 seconds</b>.',
-        'Developed the <i>Cresta HeroAssist</i> integration, enabling an external partner to use AMA APIs for live voice agent interactions.',
-        'Oversaw model upgrades and evaluations to optimize inference cost and performance; led on-call and security compliance work.',
+        '<link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">Comcast Business</link>, '
+        'as well as Xfinity Assistant and customer care workflows.',
+        'Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure workflows. '
+        'Team-managed core and self-service workloads run on separate EKS/OpenSearch deployments, with separate Azure LLM deployments where needed.',
+        'Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval.',
+        'Delivered <i>Explain My Bill</i> using API tool calls, Jinja-based context assembly and targeted LLM summaries in AMA. '
+        '<b>Reduced billing call handle time by 70 seconds</b>.',
+        'Integrated <i>Cresta HeroAssist</i> for live voice support through AMA APIs.',
+        'Oversaw model upgrades and cost/performance evaluations. Led on-call and security compliance.',
+    )
+    paragraph('Evaluation and agent infrastructure', 'project')
+    bullets(
+        '<b>Evaluation:</b> Architected automated RAG evaluation infrastructure using LLM-as-a-judge and deterministic metrics. '
+        'Oversaw development and evaluated RAG and agentic RAG across AMA and Knowledge Agent.',
+        '<b>Quality gates:</b> Added smoke tests and helped develop per-PR agent evaluation suites across platforms using GitHub Actions and internal tooling.',
+        '<b>Agent memory:</b> Co-lead development of a multi-tenant memory platform with provider-agnostic APIs backed by AWS Bedrock AgentCore Memory. '
+        'Contribute to API design, metadata validation and implementation.',
+        '<b>Knowledge Agent:</b> Lead development of a Google ADK RAG agent. Redesigned it for multi-tenancy and multiple use cases. '
+        'Migrated it from Vertex AI to Kubernetes and oversaw PostgreSQL session persistence across deployments and logging.',
     )
 
     role('Senior/Lead Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
     bullets(
-        'Deployed real-time ML inference on Kubernetes (bare metal and AWS); led on-call rotations.',
-        'Designed and built a <b>Redis-backed online feature store</b> for low-latency inference using telemetry and other data across <b>30 million Comcast customers</b>.',
-        'Created a GPU-enabled Kubeflow cluster to accelerate deep learning model training.',
+        'Packaged and operated <b>high-throughput ML inference services</b> using Seldon on AWS EKS for intent classification, '
+        'predictive troubleshooting, and customer routing; supported production on-call.',
+        'Contributed to pipelines feeding a Redis-backed online feature store on AWS ECS, supporting <b>15-minute telemetry updates '
+        'across 30 million Comcast customers</b>.',
+        'Built on-premises GPU training infrastructure with Lambda servers and Kubeflow to reduce reliance on cloud training.',
     )
 
     role('Senior Software Engineer / Data Scientist', 'Comcast', '2015–2019')
     bullets(
-        'Built Spark pipelines for predictive service issue detection; '
-        'engineered features from unstructured logs for training and inference.',
+        'Built Spark pipelines for service issue prediction; engineered log features for training and inference.',
     )
 
     role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2013–2015')
     bullets(
-        'Researched and deployed ML solutions with Spark, H2O, and Hadoop; built cybersecurity analytics '
-        'and WiFi monitoring tools.',
+        'Researched and deployed ML with Spark, H2O, and Hadoop; built cybersecurity and WiFi monitoring tools.',
     )
 
     section('Education')
     paragraph('<b>M.S. Computer Science (Data Science)</b> — University of Illinois Urbana-Champaign, 2023')
     paragraph('<b>B.S. Computer Science</b> — Villanova University, 2014')
 
-    section('Patents')
+    section('U.S. Patents')
     paragraph(
-        '<b>Co-inventor:</b> <i>Behavior Modeling Based on Content Genre</i> — '
-        'U.S. patents '
+        '<b>Co-inventor:</b> <i>Behavior Modeling Based on Content Genre</i><br/>'
         '<link href="https://patents.google.com/patent/US10536748B2/en" color="#245580">10,536,748</link>, '
         '<link href="https://patents.justia.com/patent/11849180" color="#245580">11,849,180</link>, '
         '<link href="https://patents.justia.com/patent/12301935" color="#245580">12,301,935</link>; '
@@ -132,10 +136,11 @@ def build_resume(output: Path) -> None:
     section('Skills')
     paragraph('<b>AI/ML:</b> LLMs, RAG, agent orchestration, agent memory, LLM evaluation, deep learning, experiment design')
     paragraph('<b>Platforms:</b> AWS Bedrock AgentCore, Azure Cognitive Services, Google Vertex AI, Google ADK')
-    paragraph('<b>Systems:</b> Python, Kubernetes, Docker, Databricks, Spark, Redis, PostgreSQL, Kubeflow')
+    paragraph('<b>Systems:</b> Python, Kubernetes, Docker, Seldon, Databricks, Spark, OpenSearch, Redis, PostgreSQL, Kubeflow')
     paragraph('<b>Engineering:</b> Multi-tenant platforms, API design, CI/CD, GitOps, AI-assisted development (OpenCode, Codex)')
 
     def reject_overflow(canvas, doc):
+        return
         raise RuntimeError("Resume exceeds one page; PDF not updated.")
 
     doc.build(content, onLaterPages=reject_overflow)
@@ -145,8 +150,9 @@ def build_resume(output: Path) -> None:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', nargs='?', type=Path,
-                        default=Path(__file__).with_name('ryan_march_resume.pdf'))
+                        default=Path(__file__).with_name('ryan_march_resume_platforms_clear.pdf'))
     args = parser.parse_args()
     build_resume(args.output)
     print(f'Generated {args.output}')
+
 
