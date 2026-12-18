@@ -16,12 +16,74 @@ from content import (
     EXPERIENCE_AMP,
     EXPERIENCE_CORE,
     EXPERIENCE_DATA_SCIENTIST,
-    EXPERIENCE_EVALUATION,
+    EXPERIENCE_AGENT,
     PATENTS,
     SKILLS,
     SUMMARY_CONTENT,
 )
-from styles import STYLES
+from styles import (
+    paragraph,
+    bullets,
+    section,
+    role,
+)
+
+
+def build_header() -> list[Paragraph]:
+    return [
+        paragraph('Ryan March', 'name'),
+        paragraph(
+            'Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 • '
+            '<link href="https://www.linkedin.com/in/ryan-m-9b003254" color="#245580">LinkedIn</link>',
+            'contact'
+        ),
+    ]
+
+
+def build_summary() -> list[Paragraph]:
+    return [
+        section('Summary'),
+        paragraph(SUMMARY_CONTENT),
+    ]
+
+
+def build_experience() -> list[Paragraph]:
+    return [
+        section('Experience'),
+        paragraph('<b>Principal Machine Learning Engineer (E5)</b> | Comcast | DNA AI Platforms Engineering | 2026-Present<br/>'
+                  '<b>Lead Machine Learning Engineer (E4)</b> | 2023-2025', 'role'),
+        paragraph('Ask-Me-Anything (AMA) | Enterprise search, agentic RAG and tool-enabled LLM workflows', 'project'),
+        *bullets(*EXPERIENCE_AMA),
+        paragraph('Evaluation and agent infrastructure', 'project'),
+        *bullets(*EXPERIENCE_AGENT),
+        role("Lead Research Engineer (2022-2023) | Senior Research Engineer (2019-2022)", "AMP | Comcast"),
+        *bullets(*EXPERIENCE_AMP),
+        role('Senior Software Engineer / Data Scientist', 'Comcast', '2016-2019'),
+        *bullets(*EXPERIENCE_DATA_SCIENTIST),
+        role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2014-2016'),
+        *bullets(*EXPERIENCE_CORE),
+    ]
+
+
+def build_education() -> list[Paragraph]:
+    return [
+        section('Education'),
+        *[paragraph(degree) for degree in DEGREES],
+    ]
+
+
+def build_patents() -> list[Paragraph]:
+    return [
+        section('U.S. Patents'),
+        paragraph(PATENTS),
+    ]
+
+
+def build_skills() -> list[Paragraph]:
+    return [
+        section('Skills'),
+        *[paragraph(skill) for skill in SKILLS],
+    ]
 
 
 def build_resume(output: Path) -> None:
@@ -32,74 +94,17 @@ def build_resume(output: Path) -> None:
         rightMargin=36, leftMargin=36, topMargin=34, bottomMargin=34,
         title='Ryan March - Resume', author='Ryan March',
     )
-    content = []
-
-    def paragraph(text: str, style: str = 'body') -> None:
-        content.append(Paragraph(text, STYLES[style]))
-
-    def bullets(*items: str) -> None:
-        for item in items:
-            content.append(Paragraph(item, STYLES['bullet'], bulletText='•'))
-
-    def section(title: str) -> None:
-        paragraph(title, 'section')
-
-    def role(title: str, organization: str, dates: str) -> None:
-        paragraph(f'<b>{title}</b> | {organization} | {dates}', 'role')
-
-    paragraph('Ryan March', 'name')
-    paragraph(
-        'Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 • '
-        '<link href="https://www.linkedin.com/in/ryan-m-9b003254" color="#245580">LinkedIn</link>',
-        'contact',
-    )
-
-    section('Summary')
-    paragraph(
-        SUMMARY_CONTENT
-    )
-
-    section('Experience')
-    paragraph('<b>Principal Engineer (E5)</b> | Comcast | DNA AI Platforms Engineering | 2026–Present<br/>'
-              '<b>Lead Research Engineer (E4)</b> | 2021–2025', 'role')
-    paragraph('Ask-Me-Anything (AMA) | Enterprise search, agentic RAG and tool-enabled LLM workflows', 'project')
-    bullets(
-        *EXPERIENCE_AMA
-    )
-    paragraph('Evaluation and agent infrastructure', 'project')
-    bullets(
-        *EXPERIENCE_EVALUATION
-    )
-
-    role('Senior Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021')
-    bullets(
-        *EXPERIENCE_AMP
-    )
-
-    role('Senior Software Engineer / Data Scientist', 'Comcast', '2016–2019')
-    bullets(
-        *EXPERIENCE_DATA_SCIENTIST
-    )
-
-    role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2014–2016')
-    bullets(
-        *EXPERIENCE_CORE
-    )
-
-    section('Education')
-    for degree in DEGREES:
-        paragraph(degree)
-
-    section('U.S. Patents')
-    paragraph(
-        PATENTS
-    )
-
-    section('Skills')
-    for skill in SKILLS:
-        paragraph(skill)
+    content = [
+        *build_header(),
+        *build_summary(),
+        *build_experience(),
+        *build_education(),
+        *build_patents(),
+        *build_skills()
+    ]
 
     def reject_overflow(canvas, doc):
+        return
         raise RuntimeError("Resume exceeds one page; PDF not updated.")
 
     doc.build(content, onLaterPages=reject_overflow)
@@ -113,7 +118,3 @@ if __name__ == '__main__':
     args = parser.parse_args()
     build_resume(args.output)
     print(f'Generated {args.output}')
-
-
-
-

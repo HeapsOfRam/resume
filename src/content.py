@@ -12,22 +12,24 @@ SUMMARY_CONTENT: Final[str] = (
 
 EXPERIENCE_AMA: Final[list[str]] = [
     (
-        "Built AMA, serving 10+ major clients plus self-service integrations across internal/external apps. "
-        "Examples include search and AI answers on "
+        "Built AMA, serving 10+ major clients plus self-service integrations across internal/external apps, "
+        "including search and AI answers on "
         f"<link href=\"{_XFINITYCOM_LINK}\" color=\"{_LINK_COLOR}\">xfinity.com</link> and "
         f"<link href=\"{_CB_LINK}\" color=\"{_LINK_COLOR}\">Comcast Business</link>, "
         "plus Xfinity Assistant and customer care."
     ),
     (
         "Set technical direction, drive architectural decisions, oversee engineering delivery, "
-        "and mentor engineers."
+        "and mentor engineers. "
+        "Contribute to MCP service design exposing AMA tools to agents."
     ),
     (
         "Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure tool-enabled workflows. "
         "Team-managed core and self-service run on separate EKS/OpenSearch and, where needed, LLM deployments."
     ),
     (
-        "Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval."
+        "Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval. "
+        "Contributed to reranking with behavioral and freshness signals, and to OpenSearch optimization."
     ),
     (
         "Delivered <i>Explain My Bill</i> in AMA’s config-driven agent framework using API tool calls, Jinja-based context assembly and targeted LLM summaries. "
@@ -41,14 +43,22 @@ EXPERIENCE_AMA: Final[list[str]] = [
     ),
 ]
 
-EXPERIENCE_EVALUATION: Final[list[str]] = [
-    '<b>Evaluation:</b> Architected automated RAG evaluation infrastructure using LLM-as-a-judge and deterministic metrics. '
-    'Oversaw development and evaluated RAG and agentic RAG across AMA and Knowledge Agent.',
+EXPERIENCE_AGENT: Final[list[str]] = [
+    (
+        "<b>Evaluation:</b> Architected automated RAG/agentic RAG eval infrastructure "
+        "(LLM-as-a-judge, deterministic metrics); "
+        "oversaw development for AMA and Knowledge Agent; "
+        "extending access to help stakeholders identify content gaps."
+    ),
     '<b>Quality gates:</b> Added smoke tests and helped develop per-PR agent evaluation suites across platforms using GitHub Actions and internal tooling.',
     '<b>Agent memory:</b> Co-lead development of a multi-tenant memory platform with provider-agnostic APIs backed by AWS Bedrock AgentCore Memory. '
     'Contribute to API design, metadata validation and implementation.',
-    '<b>Knowledge Agent:</b> Lead development of a Google ADK RAG agent. Redesigned it for multi-tenancy and multiple use cases. '
-    'Migrated it from Vertex AI to Kubernetes and oversaw PostgreSQL session persistence across deployments and logging.',
+    (
+        "<b>Knowledge Agent:</b> Lead Google ADK RAG agent development; "
+        "redesigned for multi-tenancy and varied use cases; "
+        "migrated from Vertex AI to Kubernetes; "
+        "oversaw PostgreSQL session persistence across deployments and logging."
+    ),
 ]
 
 EXPERIENCE_AMP: Final[list[str]] = [
@@ -70,12 +80,12 @@ EXPERIENCE_CORE: Final[list[str]] = [
 ]
 
 DEGREES: Final[list[str]] = [
-    '<b>M.S. Computer Science (Data Science)</b> — University of Illinois Urbana-Champaign, 2023',
-    '<b>B.S. Computer Science</b> — Villanova University, 2014',
+    '<b>Master of Computer Science (Data Science)</b> - University of Illinois Urbana-Champaign, 2023',
+    '<b>B.S. Computer Science</b> - Villanova University, 2014',
 ]
 
 PATENTS: Final[str] = (
-    '<b>Co-inventor:</b> <i>Behavior Modeling Based on Content Genre</i><br/>'
+    '<b>Co-inventor:</b> <i>Behavior Modeling Based on Content Genre</i> | '
     '<link href="https://patents.google.com/patent/US10536748B2/en" color="#245580">10,536,748</link>, '
     '<link href="https://patents.justia.com/patent/11849180" color="#245580">11,849,180</link>, '
     '<link href="https://patents.justia.com/patent/12301935" color="#245580">12,301,935</link>; '
