@@ -1,0 +1,31 @@
+header:
+  name: Ryan March
+  contact: |-
+    Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 •
+    <link href="https://www.linkedin.com/in/ryan-m-9b003254" color="#245580">LinkedIn</link>
+summary: |-
+  Principal Engineer with 12+ years in software engineering and distributed systems.
+  Lead AI/ML platforms spanning retrieval-augmented generation (RAG), agents, memory,
+  evaluation and context engineering.
+experience:
+  - id: ama
+    roles:
+      - title: Principal Machine Learning Engineer (E5)
+        company: Comcast
+        organization: DNA AI Platforms Engineering
+        dates: 2026-Present
+      - title: Lead Machine Learning Engineer (E4)
+        dates: 2023-2025
+    subsections:
+      - id: ama
+        title: Ask-Me-Anything (AMA)
+        description: Enterprise search, agentic RAG and tool-enabled LLM workflows
+        bullets:
+          - id: ""
+      - id: agenteval
+        title: Evaluation and agent infrastructure
+  - id: evaluation
+    roles:
+      - title: ""
+    bullets:
+      - content: ""

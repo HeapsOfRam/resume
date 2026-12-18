@@ -5,7 +5,7 @@ _CB_LINK: Final[str] = "https://business.comcast.com/search?searchText=what%20is
 _LINK_COLOR: Final[str] = "#245580"
 
 SUMMARY_CONTENT: Final[str] = (
-    "Principal Engineer with 12+ years in software engineering and distributed systems. "
+    "Principal Machine Learning Engineer with 12+ years in software engineering and distributed systems. "
     "Lead AI/ML platforms spanning retrieval-augmented generation (RAG), agents, memory, "
     "evaluation and context engineering."
 )
@@ -95,6 +95,6 @@ PATENTS: Final[str] = (
 SKILLS: Final[list[str]] = [
     '<b>AI/ML:</b> LLMs, RAG, agent orchestration, agent memory, LLM evaluation, deep learning, experiment design',
     '<b>Platforms:</b> AWS Bedrock AgentCore, Azure Cognitive Services, Google Vertex AI, Google ADK',
-    '<b>Systems:</b> Python, Kubernetes, Docker, Seldon, Databricks, Spark, OpenSearch, Redis, PostgreSQL, Kubeflow',
+    '<b>Systems:</b> Python, Kubernetes, Docker, OpenSearch, Databricks, Helm, Spark, Seldon, Redis, PostgreSQL, Kubeflow',
     '<b>Engineering:</b> Multi-tenant platforms, API design, CI/CD, GitOps, AI-assisted development (OpenCode, Codex)',
 ]
