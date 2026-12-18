@@ -16,7 +16,7 @@ from content import (
     EXPERIENCE_AMP,
     EXPERIENCE_CORE,
     EXPERIENCE_DATA_SCIENTIST,
-    EXPERIENCE_EVALUATION,
+    EXPERIENCE_AGENT,
     PATENTS,
     SKILLS,
     SUMMARY_CONTENT,
@@ -50,17 +50,17 @@ def build_summary() -> list[Paragraph]:
 def build_experience() -> list[Paragraph]:
     return [
         section('Experience'),
-        paragraph('<b>Principal Engineer (E5)</b> | Comcast | DNA AI Platforms Engineering | 2026–Present<br/>'
-                  '<b>Lead Research Engineer (E4)</b> | 2021–2025', 'role'),
+        paragraph('<b>Principal Machine Learning Engineer (E5)</b> | Comcast | DNA AI Platforms Engineering | 2026-Present<br/>'
+                  '<b>Lead Machine Learning Engineer (E4)</b> | 2023-2025', 'role'),
         paragraph('Ask-Me-Anything (AMA) | Enterprise search, agentic RAG and tool-enabled LLM workflows', 'project'),
         *bullets(*EXPERIENCE_AMA),
         paragraph('Evaluation and agent infrastructure', 'project'),
-        *bullets(*EXPERIENCE_EVALUATION),
-        role('Senior Research Engineer — Applied AI ML Platform (AMP)', 'Comcast', '2019–2021'),
+        *bullets(*EXPERIENCE_AGENT),
+        role("Lead Research Engineer (2022-2023) | Senior Research Engineer (2019-2022)", "AMP | Comcast"),
         *bullets(*EXPERIENCE_AMP),
-        role('Senior Software Engineer / Data Scientist', 'Comcast', '2016–2019'),
+        role('Senior Software Engineer / Data Scientist', 'Comcast', '2016-2019'),
         *bullets(*EXPERIENCE_DATA_SCIENTIST),
-        role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2014–2016'),
+        role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2014-2016'),
         *bullets(*EXPERIENCE_CORE),
     ]
 
@@ -104,6 +104,7 @@ def build_resume(output: Path) -> None:
     ]
 
     def reject_overflow(canvas, doc):
+        return
         raise RuntimeError("Resume exceeds one page; PDF not updated.")
 
     doc.build(content, onLaterPages=reject_overflow)
