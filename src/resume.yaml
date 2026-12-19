@@ -9,6 +9,7 @@ summary: |-
   evaluation and context engineering.
 experience:
   - id: ama
+    role_mode: separate_lines
     roles:
       - title: Principal Machine Learning Engineer (E5)
         company: Comcast
@@ -21,11 +22,36 @@ experience:
         title: Ask-Me-Anything (AMA)
         description: Enterprise search, agentic RAG and tool-enabled LLM workflows
         bullets:
-          - id: ""
+          - content: ""
       - id: agenteval
         title: Evaluation and agent infrastructure
-  - id: evaluation
+  - id: amplead
+    role_mode: combined_oneline
     roles:
-      - title: ""
+      - title: Lead Research Enginerr
+        company: Comcast
+        dates: 2023-2026
+      - title: Senior Research Engineer
+        company: Comcast
+        dates: 2019-2022
     bullets:
       - content: ""
+  - id: datascience
+    role_mode: single_role
+    roles:
+      - id: Senior Software Engineer / Data Scientist
+        company: Comcast
+        dates: 2016-2019
+    bullets:
+      - content: ""
+  - id: coretech
+    role_mode: single_role
+    roles:
+      - id: CORE Technology Associate (Rotational Program)
+        company: Comcast/NBCUniversal
+        dates: 2014-2016
+    bullets:
+      - content: ""
+education:
+patents:
+skills:

@@ -104,7 +104,6 @@ def build_resume(output: Path) -> None:
     ]
 
     def reject_overflow(canvas, doc):
-        return
         raise RuntimeError("Resume exceeds one page; PDF not updated.")
 
     doc.build(content, onLaterPages=reject_overflow)
