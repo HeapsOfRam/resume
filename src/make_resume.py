@@ -10,16 +10,14 @@ import argparse
 from reportlab.lib.pagesizes import LETTER
 from reportlab.platypus import SimpleDocTemplate, Paragraph
 
-from content import (
-    DEGREES,
-    EXPERIENCE_AMA,
-    EXPERIENCE_AMP,
-    EXPERIENCE_CORE,
-    EXPERIENCE_DATA_SCIENTIST,
-    EXPERIENCE_AGENT,
-    PATENTS,
-    SKILLS,
-    SUMMARY_CONTENT,
+from models import (
+    ResumeData,
+    ResumeEducation,
+    ResumeExperience,
+    ResumeHeader,
+    ResumeMetadata,
+    ResumePatents,
+    ResumeSkills,
 )
 from styles import (
     paragraph,
@@ -29,78 +27,85 @@ from styles import (
 )
 
 
-def build_header() -> list[Paragraph]:
+def build_header(resume_data: ResumeData) -> list[Paragraph]:
+    header_data: ResumeHeader = resume_data.header
     return [
-        paragraph('Ryan March', 'name'),
+        paragraph(header_data.name, 'name'),
         paragraph(
-            'Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 • '
-            '<link href="https://www.linkedin.com/in/ryan-m-9b003254" color="#245580">LinkedIn</link>',
+            f"{header_data.contact.location} • {header_data.contact.email} • {header_data.contact.phone} • "
+            f"<link href=\"{header_data.contact.references.linkedin}\" color=\"#245580\">LinkedIn</link>",
             'contact'
         ),
     ]
 
 
-def build_summary() -> list[Paragraph]:
+def build_summary(resume_data: ResumeData) -> list[Paragraph]:
+    summary_data: str = resume_data.summary
     return [
         section('Summary'),
-        paragraph(SUMMARY_CONTENT),
+        paragraph(summary_data),
     ]
 
 
-def build_experience() -> list[Paragraph]:
+def build_experience(resume_data: ResumeData) -> list[Paragraph]:
+    experience_data: list[ResumeExperience] = resume_data.experience
+    content: list[Paragraph] = []
+    for role in experience_data:
+        content.append(paragraph(role.produce_roles(), "role"))
+        for section_title,section_content in role.produce_sections().items():
+            if section_title:
+                content.append(paragraph(section_title, "project"))
+            content += bullets(*section_content)
+
+    return content
+
+def build_education(resume_data: ResumeData) -> list[Paragraph]:
+    education_data: ResumeEducation = resume_data.education
     return [
-        section('Experience'),
-        paragraph('<b>Principal Machine Learning Engineer (E5)</b> | Comcast | DNA AI Platforms Engineering | 2026-Present<br/>'
-                  '<b>Lead Machine Learning Engineer (E4)</b> | 2023-2025', 'role'),
-        paragraph('Ask-Me-Anything (AMA) | Enterprise search, agentic RAG and tool-enabled LLM workflows', 'project'),
-        *bullets(*EXPERIENCE_AMA),
-        paragraph('Evaluation and agent infrastructure', 'project'),
-        *bullets(*EXPERIENCE_AGENT),
-        role("Lead Research Engineer (2022-2023) | Senior Research Engineer (2019-2022)", "AMP | Comcast"),
-        *bullets(*EXPERIENCE_AMP),
-        role('Senior Software Engineer / Data Scientist', 'Comcast', '2016-2019'),
-        *bullets(*EXPERIENCE_DATA_SCIENTIST),
-        role('CORE Technology Associate (Rotational Program)', 'Comcast/NBCUniversal', '2014-2016'),
-        *bullets(*EXPERIENCE_CORE),
+        section(education_data.title),
+        *[paragraph(degree) for degree in education_data.produce_degrees()],
     ]
 
 
-def build_education() -> list[Paragraph]:
+def build_patents(resume_data: ResumeData) -> list[Paragraph]:
+    patent_data: ResumePatents = resume_data.patents
     return [
-        section('Education'),
-        *[paragraph(degree) for degree in DEGREES],
+        section(patent_data.title),
+        paragraph(*patent_data.produce_filings()),
     ]
 
 
-def build_patents() -> list[Paragraph]:
+def build_skills(resume_data: ResumeData) -> list[Paragraph]:
+    skill_data = resume_data.skills
     return [
-        section('U.S. Patents'),
-        paragraph(PATENTS),
-    ]
-
-
-def build_skills() -> list[Paragraph]:
-    return [
-        section('Skills'),
-        *[paragraph(skill) for skill in SKILLS],
+        section(skill_data.title),
+        *[paragraph(skill) for skill in skill_data.produce_skills()],
     ]
 
 
 def build_resume(output: Path) -> None:
+    resume_content = ResumeData.from_yaml("content/resume.yaml")
+
     output.parent.mkdir(parents=True, exist_ok=True)
     buffer = BytesIO()
     doc = SimpleDocTemplate(
-        buffer, pagesize=LETTER,
-        rightMargin=36, leftMargin=36, topMargin=34, bottomMargin=34,
-        title='Ryan March - Resume', author='Ryan March',
+        buffer,
+        pagesize=LETTER,
+        rightMargin=resume_content.metadata.right_margin,
+        leftMargin=resume_content.metadata.left_margin,
+        topMargin=resume_content.metadata.top_margin,
+        bottomMargin=resume_content.metadata.bottom_margin,
+        title=resume_content.metadata.title,
+        author=resume_content.metadata.author,
     )
+
     content = [
-        *build_header(),
-        *build_summary(),
-        *build_experience(),
-        *build_education(),
-        *build_patents(),
-        *build_skills()
+        *build_header(resume_content),
+        *build_summary(resume_content),
+        *build_experience(resume_content),
+        *build_education(resume_content),
+        *build_patents(resume_content),
+        *build_skills(resume_content)
     ]
 
     def reject_overflow(canvas, doc):

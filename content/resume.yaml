@@ -7,9 +7,12 @@ metadata:
   bottom_margin: 34
 header:
   name: Ryan March
-  contact: >-
-    Philadelphia, PA • binaryram1010@gmail.com • 732-501-5507 •
-    <link href="https://www.linkedin.com/in/ryan-m-9b003254" color="#245580">LinkedIn</link>
+  contact:
+    location: Philadelphia, PA
+    email: binaryram1010@gmail.com
+    phone: "732-501-5507"
+    references:
+      linkedin: "https://www.linkedin.com/in/ryan-m-9b003254"
 summary: >-
   Principal Machine Learning Engineer with 12+ years in software engineering and distributed systems.
   Lead AI/ML platforms spanning retrieval-augmented generation (RAG), agents, memory,
@@ -73,12 +76,11 @@ experience:
   - id: amplead
     role_mode: combined_oneline
     organization: AMP
+    company: Comcast
     roles:
       - title: Lead Research Engineer
-        company: Comcast
         dates: 2022-2023
       - title: Senior Research Engineer
-        company: Comcast
         dates: 2019-2022
     bullets:
       - content: >-
@@ -115,10 +117,10 @@ education:
   degrees:
     - degree: Master of Computer Science (Data Science)
       school: University of Illinois Urbana-Champaign
-      date: 2023
+      date: "2023"
     - degree: B.S. Computer Science
       school: Villanova University
-      date: 2014
+      date: "2014"
 patents:
   title: "U.S. Patents"
   entries:
@@ -137,7 +139,7 @@ skills:
   title: "Skills"
   categories:
     - title: "AI/ML"
-     items:
+      items:
         - LLMs
         - RAG
         - agent orchestration
@@ -146,13 +148,13 @@ skills:
         - deep learning
         - experiment design
     - title: "Platforms"
-      skills:
+      items:
         - AWS Bedrock AgentCore
         - Azure Cognitive Services
         - Google Vertex AI
         - Google ADK
     - title: "Systems"
-      skills:
+      items:
         - Python
         - Kubernetes
         - Docker
@@ -165,7 +167,7 @@ skills:
         - PostgreSQL
         - Kubeflow
     - title: "Engineering"
-      skills:
+      items:
         - Multi-tenant platforms
         - API design
         - CI/CD
