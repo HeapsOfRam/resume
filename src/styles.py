@@ -1,7 +1,9 @@
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
 
-STYLES = {
+
+_STYLES = {
     'name': ParagraphStyle('Name', fontName='Helvetica-Bold', fontSize=18,
                            leading=21, alignment=TA_CENTER, spaceAfter=4),
     'contact': ParagraphStyle('Contact', fontName='Helvetica', fontSize=10,
@@ -21,4 +23,19 @@ STYLES = {
                              bulletIndent=0, bulletFontName='Helvetica',
                              bulletFontSize=9, spaceAfter=1),
 }
+
+
+def paragraph(text: str, style: str = 'body') -> Paragraph:
+    return Paragraph(text, _STYLES[style])
+
+
+def bullets(*items: str) -> list[Paragraph]:
+    bullet_list = []
+    for item in items:
+        bullet_list.append(Paragraph(item, _STYLES['bullet'], bulletText='•'))
+    return bullet_list
+
+
+def section(title: str) -> Paragraph:
+    return paragraph(title, 'section')
 
