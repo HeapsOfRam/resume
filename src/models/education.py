@@ -1,5 +1,3 @@
-from math import degrees
-
 from .base import StrictModel
 
 

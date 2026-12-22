@@ -39,8 +39,3 @@ def bullets(*items: str) -> list[Paragraph]:
 def section(title: str) -> Paragraph:
     return paragraph(title, 'section')
 
-
-def role(title: str, organization: str, dates: str | None = None) -> Paragraph:
-    date_str = f" | {dates}" if dates else ""
-    return paragraph(f'<b>{title}</b> | {organization}{date_str}', 'role')
-

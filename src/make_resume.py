@@ -19,18 +19,14 @@ from models import (
     ResumeEducation,
     ResumeExperience,
     ResumeHeader,
-    ResumeMetadata,
     ResumePatents,
-    ResumeSkills,
     ResumeSummary,
     RoleMode,
 )
-from models.experience import RoleMode, ExperienceSubsection
 from styles import (
     paragraph,
     bullets,
     section,
-    role,
 )
 
 
@@ -59,20 +55,21 @@ def build_experience_roles(entry: ExperienceEntry) -> list[str]:
 
     if entry.role_mode == RoleMode.SEPARATE_LINES:
         for idx, single_role in enumerate(entry.roles):
-            role_line: str = f"<b>{single_role.title}</b> | {entry.company}"
+            role_line: str = f"<b>{single_role.title}</b>"
+
             if idx == 0:
-                role_line += org_str
+                role_line += f" | {entry.company}{org_str}"
             role_line += f" | {single_role.dates}"
 
             entry_data.append(role_line)
     elif entry.role_mode == RoleMode.COMBINED_ONELINE:
         if len(entry.roles) == 1:
             role_data: ExperienceRole = entry.roles[0]
-            return [f"{role_data.title}{org_str} | {entry.company} | {role_data.dates}"]
+            return [f"<b>{role_data.title}</b>{org_str} | {entry.company} | {role_data.dates}"]
         for single_role in entry.roles:
             entry_data.append(f"{single_role.title} ({single_role.dates})")
 
-        entry_data = [f"{' '.join(entry_data)}{org_str} | {entry.company}"]
+        entry_data = [f"<b>{' | '.join(entry_data)}</b>{org_str} | {entry.company}"]
 
     return entry_data
 
@@ -81,7 +78,9 @@ def build_experience(resume_data: ResumeData) -> list[Paragraph]:
     experience_data: ResumeExperience = resume_data.experience
     content: list[Paragraph] = [section(experience_data.title)]
     for entry in experience_data.entries:
-        content += [paragraph(be, "role") for be in build_experience_roles(entry)]
+        content.append(
+            paragraph("<br/>".join(build_experience_roles(entry)), "role")
+        )
 
         # TODO: we can probably fix the data model so even single section roles are subsections
         subsections: list[ExperienceSubsection] = entry.subsections or [
@@ -95,7 +94,11 @@ def build_experience(resume_data: ResumeData) -> list[Paragraph]:
 
         for subsection in subsections:
             if subsection.title:
-                content.append(paragraph(subsection.title, "project"))
+                title  = " | ".join(
+                    filter(None, (subsection.title, subsection.description))
+                )
+                content.append(paragraph(title, "project"))
+
             content += bullets(*[b.content for b in subsection.bullets])
 
     return content
@@ -112,13 +115,15 @@ def build_education(resume_data: ResumeData) -> list[Paragraph]:
     return content
 
 def build_patent_entry(entry: PatentEntry) -> str:
-    content: str = f"<b>{entry.role}:</b> <i>{entry.title}</i>"
-    for filing in entry.filings:
-        filing_content = f"<link href=\"{filing.link}\" color=\"#245580\">{filing.number}</link>"
-        content = f"{content}, {filing_content}"
+    filings = ", ".join(
+        f"<link href=\"{filing.link}\" color=\"#245580\">{filing.number:,}</link>"
+        for filing in entry.filings
+    )
+
+    content = f"<b>{entry.role}:</b> <i>{entry.title}</i> | {filings}"
 
     if entry.continuation:
-        content = f"{content}; continuation {entry.continuation.status}"
+        content = f"{content}; continuation {entry.continuation.status}."
 
     return content
 
