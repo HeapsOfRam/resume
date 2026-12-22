@@ -5,12 +5,13 @@ from .header import ResumeHeader
 from .metadata import ResumeMetadata
 from .patents import ResumePatents
 from .skills import ResumeSkills
+from .summary import ResumeSummary
 
 class ResumeData(StrictModel):
     metadata: ResumeMetadata
     header: ResumeHeader
-    summary: str
-    experience: list[ResumeExperience]
+    summary: ResumeSummary
+    experience: ResumeExperience
     education: ResumeEducation
     patents: ResumePatents
     skills: ResumeSkills

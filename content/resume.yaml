@@ -13,105 +13,109 @@ header:
     phone: "732-501-5507"
     references:
       linkedin: "https://www.linkedin.com/in/ryan-m-9b003254"
-summary: >-
-  Principal Machine Learning Engineer with 12+ years in software engineering and distributed systems.
-  Lead AI/ML platforms spanning retrieval-augmented generation (RAG), agents, memory,
-  evaluation and context engineering.
+summary:
+  title: "Summary"
+  content: >-
+    Principal Machine Learning Engineer with 12+ years in software engineering and distributed systems.
+    Lead AI/ML platforms spanning retrieval-augmented generation (RAG), agents, memory,
+    evaluation and context engineering.
 experience:
-  - id: ama
-    role_mode: separate_lines
-    organization: DNA AI Platforms Engineering
-    company: Comcast
-    roles:
-      - title: Principal Machine Learning Engineer (E5)
-        dates: 2026-Present
-      - title: Lead Machine Learning Engineer (E4)
-        dates: 2023-2025
-    subsections:
-      - id: ama
-        title: Ask-Me-Anything (AMA)
-        description: Enterprise search, agentic RAG and tool-enabled LLM workflows
-        bullets:
-          - content: >-
-              Built AMA, serving 10+ major clients plus self-service integrations across internal/external apps,
-              including search and AI answers on
-              <link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and
-              <link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">Comcast Business</link>,
-              plus Xfinity Assistant and customer care.
-          - content: >-
-              Set technical direction, drive architectural decisions, oversee engineering delivery,
-              and mentor engineers.
-              Contribute to MCP service design exposing AMA tools to agents.
-          - content: >-
-              Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure tool-enabled workflows.
-              Team-managed core and self-service run on separate EKS/OpenSearch and, where needed, LLM deployments.
-          - content: >-
-              Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval.
-              Contributed to reranking with behavioral and freshness signals, and to OpenSearch optimization.
-          - content: >-
-              Delivered <i>Explain My Bill</i> in AMA’s config-driven agent framework using API tool calls, Jinja-based context assembly and targeted LLM summaries.
-              <b>Reduced billing call handle time by 70 seconds</b>.
-          - content: >-
-              Integrated <i>Cresta HeroAssist</i> for live voice support through AMA APIs.
-          - content: >-
-              Oversaw model upgrades and cost/performance evaluations. Led on-call and security compliance.
-      - id: agenteval
-        title: Evaluation and agent infrastructure
-        bullets:
-          - content: >-
-              <b>Evaluation:</b> Architected automated RAG/agentic RAG eval infrastructure
-              (LLM-as-a-judge, deterministic metrics);
-              oversaw development for AMA and Knowledge Agent;
-              extending access to help stakeholders identify content gaps.
-          - content: >-
-              <b>Quality gates:</b> Added smoke tests and helped develop per-PR agent evaluation suites across platforms using GitHub Actions and internal tooling.
-          - content: >-
-              <b>Agent memory:</b> Co-lead development of a multi-tenant memory platform with provider-agnostic APIs backed by AWS Bedrock AgentCore Memory.
-              Contribute to API design, metadata validation and implementation.
-          - content: >-
-              <b>Knowledge Agent:</b> Lead Google ADK RAG agent development;
-              redesigned for multi-tenancy and varied use cases;
-              migrated from Vertex AI to Kubernetes;
-              oversaw PostgreSQL session persistence across deployments and logging.
-  - id: amplead
-    role_mode: combined_oneline
-    organization: AMP
-    company: Comcast
-    roles:
-      - title: Lead Research Engineer
-        dates: 2022-2023
-      - title: Senior Research Engineer
-        dates: 2019-2022
-    bullets:
-      - content: >-
-          Built and operated <b>high-throughput ML inference services</b> using Seldon on AWS EKS for intent classification,
-          predictive troubleshooting and customer routing; supported on-call.
-      - content: >-
-          Contributed to <b>long-running streaming pipelines</b> integrating 15-minute device telemetry,
-          error streams and device-account mappings into a Redis-backed online feature store on AWS ECS,
-          supporting <b>30 million customers.</b>
-      - content: >-
-          Built on-premises GPU training infrastructure with Lambda servers and Kubeflow to reduce reliance on cloud training.
-      - content: >-
-          Developed a <b>self-service model deployment portal</b> for researchers to manage ML models and inference APIs.
-  - id: datascience
-    role_mode: combined_oneline
-    company: Comcast
-    roles:
-      - title: Senior Software Engineer / Data Scientist
-        dates: 2016-2019
-    bullets:
-      - content: >-
-          Analyzed RDK device telemetry and built Spark pipelines and ML models to predict service issues.
-  - id: coretech
-    role_mode: combined_oneline
-    company: Comcast/NBCUniversal
-    roles:
-      - title: CORE Technology Associate (Rotational Program)
-        dates: 2014-2016
-    bullets:
-      - content: >-
-          Researched and deployed ML with Spark, H2O, and Hadoop; built cybersecurity and WiFi monitoring tools.
+  title: "Experience"
+  entries:
+    - id: ama
+      role_mode: separate_lines
+      organization: DNA AI Platforms Engineering
+      company: Comcast
+      roles:
+        - title: Principal Machine Learning Engineer (E5)
+          dates: 2026-Present
+        - title: Lead Machine Learning Engineer (E4)
+          dates: 2023-2025
+      subsections:
+        - id: ama
+          title: Ask-Me-Anything (AMA)
+          description: Enterprise search, agentic RAG and tool-enabled LLM workflows
+          bullets:
+            - content: >-
+                Built AMA, serving 10+ major clients plus self-service integrations across internal/external apps,
+                including search and AI answers on
+                <link href="https://www.xfinity.com/search?q=what%20is%20comcast%3F" color="#245580">xfinity.com</link> and
+                <link href="https://business.comcast.com/search?searchText=what%20is%20comcast%3F" color="#245580">Comcast Business</link>,
+                plus Xfinity Assistant and customer care.
+            - content: >-
+                Set technical direction, drive architectural decisions, oversee engineering delivery,
+                and mentor engineers.
+                Contribute to MCP service design exposing AMA tools to agents.
+            - content: >-
+                Architected <b>self-service onboarding</b> for dozens of teams to integrate data and configure tool-enabled workflows.
+                Team-managed core and self-service run on separate EKS/OpenSearch and, where needed, LLM deployments.
+            - content: >-
+                Designed and built Databricks/Spark ingestion, chunking and embedding pipelines for semantic/keyword retrieval.
+                Contributed to reranking with behavioral and freshness signals, and to OpenSearch optimization.
+            - content: >-
+                Delivered <i>Explain My Bill</i> in AMA’s config-driven agent framework using API tool calls, Jinja-based context assembly and targeted LLM summaries.
+                <b>Reduced billing call handle time by 70 seconds</b>.
+            - content: >-
+                Integrated <i>Cresta HeroAssist</i> for live voice support through AMA APIs.
+            - content: >-
+                Oversaw model upgrades and cost/performance evaluations. Led on-call and security compliance.
+        - id: agenteval
+          title: Evaluation and agent infrastructure
+          bullets:
+            - content: >-
+                <b>Evaluation:</b> Architected automated RAG/agentic RAG eval infrastructure
+                (LLM-as-a-judge, deterministic metrics);
+                oversaw development for AMA and Knowledge Agent;
+                extending access to help stakeholders identify content gaps.
+            - content: >-
+                <b>Quality gates:</b> Added smoke tests and helped develop per-PR agent evaluation suites across platforms using GitHub Actions and internal tooling.
+            - content: >-
+                <b>Agent memory:</b> Co-lead development of a multi-tenant memory platform with provider-agnostic APIs backed by AWS Bedrock AgentCore Memory.
+                Contribute to API design, metadata validation and implementation.
+            - content: >-
+                <b>Knowledge Agent:</b> Lead Google ADK RAG agent development;
+                redesigned for multi-tenancy and varied use cases;
+                migrated from Vertex AI to Kubernetes;
+                oversaw PostgreSQL session persistence across deployments and logging.
+    - id: amplead
+      role_mode: combined_oneline
+      organization: AMP
+      company: Comcast
+      roles:
+        - title: Lead Research Engineer
+          dates: 2022-2023
+        - title: Senior Research Engineer
+          dates: 2019-2022
+      bullets:
+        - content: >-
+            Built and operated <b>high-throughput ML inference services</b> using Seldon on AWS EKS for intent classification,
+            predictive troubleshooting and customer routing; supported on-call.
+        - content: >-
+            Contributed to <b>long-running streaming pipelines</b> integrating 15-minute device telemetry,
+            error streams and device-account mappings into a Redis-backed online feature store on AWS ECS,
+            supporting <b>30 million customers.</b>
+        - content: >-
+            Built on-premises GPU training infrastructure with Lambda servers and Kubeflow to reduce reliance on cloud training.
+        - content: >-
+            Developed a <b>self-service model deployment portal</b> for researchers to manage ML models and inference APIs.
+    - id: datascience
+      role_mode: combined_oneline
+      company: Comcast
+      roles:
+        - title: Senior Software Engineer / Data Scientist
+          dates: 2016-2019
+      bullets:
+        - content: >-
+            Analyzed RDK device telemetry and built Spark pipelines and ML models to predict service issues.
+    - id: coretech
+      role_mode: combined_oneline
+      company: Comcast/NBCUniversal
+      roles:
+        - title: CORE Technology Associate (Rotational Program)
+          dates: 2014-2016
+      bullets:
+        - content: >-
+            Researched and deployed ML with Spark, H2O, and Hadoop; built cybersecurity and WiFi monitoring tools.
 education:
   title: "Education"
   degrees:

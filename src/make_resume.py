@@ -11,6 +11,10 @@ from reportlab.lib.pagesizes import LETTER
 from reportlab.platypus import SimpleDocTemplate, Paragraph
 
 from models import (
+    ExperienceEntry,
+    ExperienceRole,
+    ExperienceSubsection,
+    PatentEntry,
     ResumeData,
     ResumeEducation,
     ResumeExperience,
@@ -18,7 +22,10 @@ from models import (
     ResumeMetadata,
     ResumePatents,
     ResumeSkills,
+    ResumeSummary,
+    RoleMode,
 )
+from models.experience import RoleMode, ExperienceSubsection
 from styles import (
     paragraph,
     bullets,
@@ -40,47 +47,102 @@ def build_header(resume_data: ResumeData) -> list[Paragraph]:
 
 
 def build_summary(resume_data: ResumeData) -> list[Paragraph]:
-    summary_data: str = resume_data.summary
+    summary_data: ResumeSummary = resume_data.summary
     return [
-        section('Summary'),
-        paragraph(summary_data),
+        section(summary_data.title),
+        paragraph(summary_data.content),
     ]
+
+def build_experience_roles(entry: ExperienceEntry) -> list[str]:
+    entry_data: list[str] = []
+    org_str = f" | {entry.organization}" if entry.organization else ""
+
+    if entry.role_mode == RoleMode.SEPARATE_LINES:
+        for idx, single_role in enumerate(entry.roles):
+            role_line: str = f"<b>{single_role.title}</b> | {entry.company}"
+            if idx == 0:
+                role_line += org_str
+            role_line += f" | {single_role.dates}"
+
+            entry_data.append(role_line)
+    elif entry.role_mode == RoleMode.COMBINED_ONELINE:
+        if len(entry.roles) == 1:
+            role_data: ExperienceRole = entry.roles[0]
+            return [f"{role_data.title}{org_str} | {entry.company} | {role_data.dates}"]
+        for single_role in entry.roles:
+            entry_data.append(f"{single_role.title} ({single_role.dates})")
+
+        entry_data = [f"{' '.join(entry_data)}{org_str} | {entry.company}"]
+
+    return entry_data
 
 
 def build_experience(resume_data: ResumeData) -> list[Paragraph]:
-    experience_data: list[ResumeExperience] = resume_data.experience
-    content: list[Paragraph] = []
-    for role in experience_data:
-        content.append(paragraph(role.produce_roles(), "role"))
-        for section_title,section_content in role.produce_sections().items():
-            if section_title:
-                content.append(paragraph(section_title, "project"))
-            content += bullets(*section_content)
+    experience_data: ResumeExperience = resume_data.experience
+    content: list[Paragraph] = [section(experience_data.title)]
+    for entry in experience_data.entries:
+        content += [paragraph(be, "role") for be in build_experience_roles(entry)]
+
+        # TODO: we can probably fix the data model so even single section roles are subsections
+        subsections: list[ExperienceSubsection] = entry.subsections or [
+            ExperienceSubsection(
+                id="empty",
+                title=None,
+                description=None,
+                bullets=entry.bullets if entry.bullets else []
+            )
+        ]
+
+        for subsection in subsections:
+            if subsection.title:
+                content.append(paragraph(subsection.title, "project"))
+            content += bullets(*[b.content for b in subsection.bullets])
 
     return content
 
+
 def build_education(resume_data: ResumeData) -> list[Paragraph]:
     education_data: ResumeEducation = resume_data.education
-    return [
-        section(education_data.title),
-        *[paragraph(degree) for degree in education_data.produce_degrees()],
-    ]
+    content: list[Paragraph] = [section(education_data.title)]
 
+    content += [
+        paragraph(f"<b>{degree.degree}</b> - {degree.school}, {degree.date}")
+        for degree in education_data.degrees
+    ]
+    return content
+
+def build_patent_entry(entry: PatentEntry) -> str:
+    content: str = f"<b>{entry.role}:</b> <i>{entry.title}</i>"
+    for filing in entry.filings:
+        filing_content = f"<link href=\"{filing.link}\" color=\"#245580\">{filing.number}</link>"
+        content = f"{content}, {filing_content}"
+
+    if entry.continuation:
+        content = f"{content}; continuation {entry.continuation.status}"
+
+    return content
 
 def build_patents(resume_data: ResumeData) -> list[Paragraph]:
     patent_data: ResumePatents = resume_data.patents
-    return [
-        section(patent_data.title),
-        paragraph(*patent_data.produce_filings()),
+    content: list[Paragraph] = [section(patent_data.title)]
+
+    content += [
+        paragraph(build_patent_entry(entry))
+        for entry in patent_data.entries
     ]
+    return content
 
 
 def build_skills(resume_data: ResumeData) -> list[Paragraph]:
     skill_data = resume_data.skills
-    return [
-        section(skill_data.title),
-        *[paragraph(skill) for skill in skill_data.produce_skills()],
+    content: list[Paragraph] = [section(skill_data.title)]
+
+    content += [
+        paragraph(f"<b>{category.title}:</b> {', '.join(category.items)}")
+        for category in skill_data.categories
     ]
+
+    return content
 
 
 def build_resume(output: Path) -> None:
