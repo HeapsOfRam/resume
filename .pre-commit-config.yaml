@@ -1,0 +1,116 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+default_language_version:
+  python: python3.14
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.16.6
+    hooks:
+      # Run the linter.
+      - id: ruff
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    # please keep alpha sorted!
+    hooks:
+      - id: check-added-large-files
+      - id: check-ast
+      - id: check-builtin-literals
+      - id: check-illegal-windows-names
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: destroyed-symlinks
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+      - id: requirements-txt-fixer
+      - id: trailing-whitespace
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    # uv version
+    rev: 0.12.9
+    hooks:
+      - id: uv-lock
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+  - repo: https://github.com/lyova24/shrimport
+    rev: v0.1.7
+    hooks:
+      - id: shrimport
+        types: [python]
+        args:
+          - '--root-dir=./src'
+          - '--ignore=./tests/*'
+  - repo: https://github.com/PyCQA/isort
+    rev: 9.0.1
+    hooks:
+      - id: isort
+  - repo: https://github.com/psf/black
+    rev: 26.5.1
+    hooks:
+      - id: black
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        # Several additional_dependencies (flake8-pie, flake8-useless-assert,
+        # flake8-string-format, etc.) reference ast.Str/ast.Num, which were
+        # removed in Python 3.12. Pin this hook to an older interpreter until
+        # those plugins are updated upstream.
+        language_version: python3.11
+        # please keep alpha sorted!
+        additional_dependencies: [
+          'dlint',
+          'flake8-2020',
+          'flake8-annotations',
+          'flake8-async',
+          'flake8-awesome',
+          'flake8-blind-except',
+          'flake8-docstrings',
+          'flake8-encodings',
+          'flake8-implicit-str-concat',
+          'flake8-import-conventions',
+          'flake8-logging',
+          'flake8-mutable',
+          'flake8-new-union-types',
+          'flake8-noqa',
+          'flake8-pep585',
+          'flake8-picky-parentheses',
+          'flake8-pie',
+          'flake8-pyproject',
+          'flake8-pyspark-with-column',
+          'flake8-secure-coding-standard',
+          'flake8-simplify',
+          'flake8-string-format',
+          'flake8-tidy-imports',
+          'flake8-unused-arguments',
+          'flake8-unused-globals',
+          'flake8-useless-assert',
+          'pydocstyle>=5.0.0',
+          'setuptools==70.0.0',
+          'tryceratops',
+        ]
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        args: ["-c", "pyproject.toml"]
+        additional_dependencies: ["bandit[toml]"]
+  - repo: local
+    hooks:
+      - id: pytest
+        stages: [pre-push]
+        name: pytest
+        entry: uv run --locked pytest
+        language: system
+        types: [python]
+        pass_filenames: false
+        always_run: true

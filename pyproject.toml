@@ -2,7 +2,7 @@
 name = "resume-generator"
 version = "0.1.0"
 description = "Generate a PDF resume using ReportLab"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
     "pydantic>=2.14.4",
     "pyyaml>=6.0.5",
@@ -11,3 +11,46 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pre-commit-uv>=4.4.7",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 150
+fix = true
+
+[tool.ruff.lint]
+ignore = ['RUF100', 'RUF101']
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]
+
+[tool.black]
+line-length = 150
+
+[tool.isort]
+profile = "black"
+line_length = 150
+src_paths = ["src", "tests"]
+
+[tool.flake8]
+max-line-length = 150
+extend-ignore = 'LOG011,G003,G004,PIE803,SCS109,D106,ANN101,ANN102,D105,D101,D100,D104,E203,E402,D102,D103,D107,D202,D400,D401,D402,SIM910,I900,T201,I001,I002,I003,I004,I005,TRY003,IF100,TRY002,TRY301,TRY300,TRY101,PAR001,ENC001,E800'
+extend-select = 'ANN402'
+max-annotations-complexity = 4
+per-file-ignores = [
+    'tests/*:S101,SCS108',
+    '__init__.py:F401',
+]
+
+[tool.bandit.assert_used]
+skips = ['./tests/*']

@@ -3,9 +3,10 @@
 Usage: uv run python make_resume.py --input [input.yaml] --output [output.pdf]
 Requires: pip install reportlab
 """
+
+import argparse
 from io import BytesIO
 from pathlib import Path
-import argparse
 
 import constants
 from models import ResumeData
@@ -24,18 +25,10 @@ def build_resume(data_path: Path, output: Path) -> None:
     output.write_bytes(buffer.getvalue())
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        '-i', '--input',
-        type=Path,
-        default=constants.DEFAULT_INPUT_PATH
-    )
-    parser.add_argument(
-        '-o', '--output',
-        type=Path,
-        default=constants.DEFAULT_OUTPUT_PATH
-    )
+    parser.add_argument("-i", "--input", type=Path, default=constants.DEFAULT_INPUT_PATH)
+    parser.add_argument("-o", "--output", type=Path, default=constants.DEFAULT_OUTPUT_PATH)
     args = parser.parse_args()
     build_resume(args.input, args.output)
-    print(f'Generated {args.output}')
+    print(f"Generated {args.output}")

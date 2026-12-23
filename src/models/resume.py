@@ -7,6 +7,7 @@ from .patents import ResumePatents
 from .skills import ResumeSkills
 from .summary import ResumeSummary
 
+
 class ResumeData(StrictModel):
     metadata: ResumeMetadata
     header: ResumeHeader
