@@ -4,7 +4,7 @@ from .experience import (
     ExperienceRole,
     ExperienceSubsection,
     ResumeExperience,
-    RoleMode
+    RoleMode,
 )
 from .header import ResumeHeader
 from .metadata import ResumeMetadata

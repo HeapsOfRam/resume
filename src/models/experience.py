@@ -1,6 +1,7 @@
 from enum import StrEnum
-from pydantic import Field, model_validator
 from typing import Self
+
+from pydantic import Field, model_validator
 
 from .base import StrictModel
 

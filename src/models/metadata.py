@@ -1,5 +1,6 @@
 from .base import StrictModel
 
+
 class ResumeMetadata(StrictModel):
     title: str
     author: str
