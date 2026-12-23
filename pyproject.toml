@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [tool.uv]
-package = false
+package = true
 
 [dependency-groups]
 dev = [
@@ -27,7 +27,7 @@ packages = ["src/"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-asyncio_mode = "auto"
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 150
@@ -42,19 +42,18 @@ ignore = ['RUF100', 'RUF101']
 [tool.black]
 line-length = 150
 
+[tool.isort]
+profile = "black"
+line_length = 150
+src_paths = ["src", "tests"]
+
 [tool.flake8]
 max-line-length = 150
-extend-ignore = 'LOG011,G003,G004,PIE803,SCS109,D106,ANN101,ANN102,D105,D101,D100,D104,E203,E402,D100,D101,D102,D103,D104,D105,D107,D202,D400,D401,D402,SIM910,I900,T201,I001,I002,I003,I004,I005,TRY003,IF100,TRY002,TRY301,TRY300,TRY101,PAR001,ENC001,E800'
+extend-ignore = 'LOG011,G003,G004,PIE803,SCS109,D106,ANN101,ANN102,D105,D101,D100,D104,E203,E402,D102,D103,D107,D202,D400,D401,D402,SIM910,I900,T201,I001,I002,I003,I004,I005,TRY003,IF100,TRY002,TRY301,TRY300,TRY101,PAR001,ENC001,E800'
 extend-select = 'ANN402'
 max-annotations-complexity = 4
 per-file-ignores = [
     'tests/*:S101,SCS108',
-    'src/tools/databricks/backfill.py:S608',
-    'src/tools/databricks/helper_functions/get_xa_merc_transcript.py:ECE001',
-    'src/tools/databricks/helper_functions/dx_custom_broker.py:ANN001,ANN202,ECE001,U100,ANN201',
-    'src/memory_gateway/constants/config_constants.py:UUG001',
-    'src/memory_gateway/constants/aws_constants.py:UUG001',
-    'src/memory_gateway/constants/write_mode.py:UUG001',
     '__init__.py:F401',
 ]
 

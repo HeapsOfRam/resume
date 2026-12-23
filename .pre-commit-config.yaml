@@ -53,7 +53,6 @@ repos:
     rev: 9.0.1
     hooks:
       - id: isort
-        args: [ "--profile", "black" ]
   - repo: https://github.com/psf/black
     rev: 26.5.1
     hooks:
@@ -104,6 +103,7 @@ repos:
     hooks:
       - id: bandit
         args: ["-c", "pyproject.toml"]
+        additional_dependencies: ["bandit[toml]"]
   - repo: local
     hooks:
       - id: pytest
