@@ -1,0 +1,49 @@
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+.envrc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build and distribution artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Linter and type checker caches
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.pyright/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
